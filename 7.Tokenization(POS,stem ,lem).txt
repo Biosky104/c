@@ -1,0 +1,118 @@
+# ==========================================
+# NLP Preprocessing and TF-IDF
+# ==========================================
+
+# Import Libraries
+import nltk
+
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+from nltk.stem import WordNetLemmatizer
+from nltk import pos_tag
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# ==========================================
+# Download Required NLTK Packages
+# ==========================================
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('wordnet')
+
+# ==========================================
+# Sample Document
+# ==========================================
+
+text = """
+Data Science is an important field.
+It helps in extracting useful information from data.
+Machine learning and big data are parts of Data Science.
+"""
+
+print("Original Text:\n")
+print(text)
+
+# ==========================================
+# 1. Tokenization
+# ==========================================
+
+tokens = word_tokenize(text)
+
+print("\nTokens:\n")
+print(tokens)
+
+# ==========================================
+# 2. POS Tagging
+# ==========================================
+
+pos = pos_tag(tokens)
+
+print("\nPOS Tagging:\n")
+print(pos)
+
+# ==========================================
+# 3. Stopwords Removal
+# ==========================================
+
+stop_words = set(stopwords.words('english'))
+
+filtered_words = []
+
+for word in tokens:
+    if word.lower() not in stop_words:
+        filtered_words.append(word)
+
+print("\nAfter Stopwords Removal:\n")
+print(filtered_words)
+
+# ==========================================
+# 4. Stemming
+# ==========================================
+
+stemmer = PorterStemmer()
+
+stemmed_words = []
+
+for word in filtered_words:
+    stemmed_words.append(stemmer.stem(word))
+
+print("\nStemmed Words:\n")
+print(stemmed_words)
+
+# ==========================================
+# 5. Lemmatization
+# ==========================================
+
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = []
+
+for word in filtered_words:
+    lemmatized_words.append(lemmatizer.lemmatize(word))
+
+print("\nLemmatized Words:\n")
+print(lemmatized_words)
+
+# ==========================================
+# 6. TF-IDF Representation
+# ==========================================
+
+documents = [
+    "Data science is useful",
+    "Machine learning is part of data science",
+    "Big data and machine learning are important"
+]
+
+vectorizer = TfidfVectorizer()
+
+tfidf_matrix = vectorizer.fit_transform(documents)
+
+print("\nTF-IDF Feature Names:\n")
+print(vectorizer.get_feature_names_out())
+
+print("\nTF-IDF Matrix:\n")
+print(tfidf_matrix.toarray())

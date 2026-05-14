@@ -1,0 +1,35 @@
+// =====================================
+// Simple Apache Spark Program in Scala
+// =====================================
+
+// Import Spark Libraries
+import org.apache.spark.sql.SparkSession
+
+// Create Object
+object SimpleSparkProgram {
+
+  // Main Function
+  def main(args: Array[String]): Unit = {
+
+    // Create Spark Session
+    val spark = SparkSession.builder()
+      .appName("Simple Spark Program")
+      .master("local[*]")
+      .getOrCreate()
+
+    // Create Sample Data
+    val data = Seq(10, 20, 30, 40, 50)
+
+    // Convert Data into RDD
+    val rdd = spark.sparkContext.parallelize(data)
+
+    // Perform Operation
+    val sum = rdd.reduce(_ + _)
+
+    // Display Output
+    println("Sum of Numbers = " + sum)
+
+    // Stop Spark Session
+    spark.stop()
+  }
+}

@@ -1,0 +1,2330 @@
+
+
+
+Claim offer
+This is a copy of a shared ChatGPT conversation
+
+Report conversation
+Descriptive Statistics - Measures of Central Tendency and variability Perform the following operations on any open source dataset (e.g., data.csv) 1. Provide summary statistics (mean, median, minimum, maximum, standard deviation) for a dataset (age, income etc.) with numeric variables grouped by one of the qualitative (categorical) variable. For example, if your categorical variable is age groups and quantitative variable is income, then provide summary statistics of income grouped by the age groups. Create a list that contains a numeric value for each response to the categorical variable. 2. Write a Python program to display some basic statistical details like percentile, mean, standard deviation etc. of the species of ‘Iris-setosa’, ‘Irisversicolor’ and ‘Iris-versicolor’ of iris.csv dataset. Provide the codes with outputs and explain everything that you do in this step   FOR MY PRACTICAL EXAM PREP TELL ME SHORT SIMPLE OVERVIEW TO UNDERSTAND WHAT IS THERE IN CODE WHAT I NEED TO PERFORM AND WAHT ARE OUTCOMES HOW I CAN MAKE THE CHNAGES I N IT..AND SOME VIVA AND ALSO GIVE ME VIVA QUESTIONSS IN TOO SIMPLW WORDS 
+
+Practical Overview: Descriptive Statistics (Simple Exam Notes)
+📌 What is this practical about?
+This practical is used to:
+
+Analyze data using Python
+
+Find important statistical values
+
+Understand dataset patterns
+
+Compare different groups in data
+
+You mainly use:
+
+Pandas → for handling dataset
+
+NumPy → for calculations
+
+Statistics functions → mean, median, std etc.
+
+🔹 PART 1 — Summary Statistics Grouped by Category
+✅ What you need to perform
+You take:
+
+One categorical column (example: Gender, Age Group, Department)
+
+One numeric column (example: Income, Salary, Marks)
+
+Then calculate:
+
+Mean
+
+Median
+
+Minimum
+
+Maximum
+
+Standard Deviation
+
+for each category separately.
+
+📌 Example
+Age Group	Income
+Young	25000
+Young	30000
+Adult	50000
+Adult	60000
+Now Python will calculate:
+
+Average income of Young
+
+Average income of Adult
+
+etc.
+
+🔹 What is happening inside the code?
+1. Import libraries
+import pandas as pd
+👉 Used for reading and handling dataset.
+
+2. Load dataset
+data = pd.read_csv("data.csv")
+👉 Reads CSV file.
+
+You can change:
+
+"data.csv"
+to any dataset name.
+
+3. Display dataset
+print(data.head())
+👉 Shows first 5 rows.
+
+4. Group data
+grouped = data.groupby('Age_Group')
+👉 Divides data into categories.
+
+You can change:
+
+'Age_Group'
+to:
+
+Gender
+
+Department
+
+City
+
+etc.
+
+5. Calculate statistics
+print(grouped['Income'].agg(['mean','median','min','max','std']))
+👉 Calculates:
+
+Mean → average
+
+Median → middle value
+
+Min → smallest
+
+Max → largest
+
+Std → spread of data
+
+You can change:
+
+'Income'
+to:
+
+Salary
+
+Marks
+
+Age
+
+Price
+
+etc.
+
+🔹 Expected Outcome
+✅ Program displays:
+
+Summary statistics for each category
+
+Example output:
+
+Age Group	Mean	Median	Min	Max	Std
+Young	27000	27500	25000	30000	3535
+Adult	55000	55000	50000	60000	7071
+🔹 PART 2 — Iris Dataset Statistics
+✅ What you need to perform
+You use Iris flower dataset and:
+
+Separate species
+
+Find statistical details for each species
+
+Species:
+
+Iris-setosa
+
+Iris-versicolor
+
+Iris-virginica
+
+🔹 What is Iris Dataset?
+It contains:
+
+Sepal Length
+
+Sepal Width
+
+Petal Length
+
+Petal Width
+
+Species name
+
+🔹 What happens in code?
+1. Import libraries
+import pandas as pd
+2. Load dataset
+data = pd.read_csv("iris.csv")
+3. Filter species
+setosa = data[data['species']=='Iris-setosa']
+👉 Selects only Setosa flowers.
+
+You can change species name here.
+
+4. Show statistics
+print(setosa.describe())
+👉 describe() gives:
+
+Count
+
+Mean
+
+Std
+
+Min
+
+Percentiles
+
+Max
+
+🔹 What are Percentiles?
+Percentiles divide data into parts.
+
+Example:
+
+25% → lower values
+
+50% → median
+
+75% → higher values
+
+🔹 Expected Output
+Example:
+
+Statistic	Sepal Length
+Mean	5.0
+Std	0.35
+Min	4.3
+Max	5.8
+🔹 How can you modify this practical?
+✅ Change Dataset
+pd.read_csv("newfile.csv")
+✅ Change Column Name
+groupby('Gender')
+instead of:
+
+groupby('Age_Group')
+✅ Add More Statistics
+agg(['mean','median','min','max','std','sum'])
+✅ Display Only One Column
+data['Income']
+🔹 Important Terms for Viva
+Term	Meaning
+Mean	Average value
+Median	Middle value
+Standard Deviation	Spread of data
+Percentile	Position in dataset
+Dataset	Collection of data
+CSV	Comma separated file
+Pandas	Python data analysis library
+groupby()	Groups categorical data
+describe()	Gives summary statistics
+🔹 Simple Viva Questions and Answers
+1. What is descriptive statistics?
+👉 It summarizes and describes data.
+
+2. What is mean?
+👉 Average of all values.
+
+3. What is median?
+👉 Middle value after sorting data.
+
+4. What is standard deviation?
+👉 It shows how spread out data is.
+
+5. Why do we use Pandas?
+👉 For handling and analyzing datasets.
+
+6. What does groupby() do?
+👉 It groups data based on categories.
+
+7. What is CSV file?
+👉 Comma Separated Values file used to store table data.
+
+8. What does describe() function do?
+👉 It gives statistical summary of data.
+
+9. What is percentile?
+👉 It tells position of values in dataset.
+
+10. What is Iris dataset?
+👉 A famous flower dataset used in machine learning.
+
+11. Which library is used in this practical?
+👉 Pandas library.
+
+12. What is qualitative data?
+👉 Categorical data like Gender or City.
+
+13. What is quantitative data?
+👉 Numeric data like Salary or Marks.
+
+14. Difference between mean and median?
+👉 Mean is average, median is middle value.
+
+15. Why is standard deviation important?
+👉 It helps understand variation in data.
+
+🔹 One-Line Exam Explanation
+“This practical is used to calculate and analyze statistical measures like mean, median, standard deviation, minimum and maximum values from datasets using Python Pandas.”
+
+
+Data Analytics I Create a Linear Regression Model using Python/R to predict home prices using Boston Housing Dataset (https://www.kaggle.com/c/boston-housing). The Boston Housing dataset contains information about various houses in Boston through different parameters. There are 506 samples and 14 feature variables in this dataset.  The objective is to predict the value of prices of the house using the given features.  SAME FOR THIS IN TOO SIMPLE WORDS
+
+Practical Overview: Linear Regression using Boston Housing Dataset
+📌 What is this practical about?
+This practical is used to:
+
+Predict house prices
+
+Understand machine learning basics
+
+Learn Linear Regression algorithm
+
+Analyze relation between house features and price
+
+Python predicts:
+🏠 House Price based on:
+
+Number of rooms
+
+Crime rate
+
+Location details
+
+Taxes
+
+Distance
+etc.
+
+🔹 What is Linear Regression?
+Linear Regression is a Machine Learning algorithm used for:
+✅ Predicting numeric values
+
+Example:
+
+House price prediction
+
+Salary prediction
+
+Marks prediction
+
+It finds relationship between:
+
+Input variables (features)
+
+Output variable (price)
+
+🔹 About Boston Housing Dataset
+Dataset contains:
+
+506 rows (houses)
+
+14 columns (features)
+
+Some columns:
+
+Feature	Meaning
+CRIM	Crime rate
+RM	Number of rooms
+AGE	Age of house
+TAX	Property tax
+LSTAT	Lower status population
+MEDV	House price
+👉 MEDV is target/output column.
+
+🔹 Main Goal of Practical
+✅ Train computer to:
+
+Learn from old house data
+
+Predict price of new house
+
+🔹 What you perform in code
+1. Import libraries
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+What happens?
+👉 Imports required libraries.
+
+Library	Use
+pandas	Dataset handling
+numpy	Calculations
+sklearn	Machine learning
+2. Load Dataset
+data = pd.read_csv("HousingData.csv")
+👉 Reads Boston Housing dataset.
+
+You can change:
+
+"HousingData.csv"
+to another dataset name.
+
+3. Display dataset
+print(data.head())
+👉 Shows first 5 rows.
+
+4. Separate Input and Output
+X = data.drop('MEDV', axis=1)
+y = data['MEDV']
+Meaning
+Variable	Meaning
+X	Input features
+y	Output price
+👉 MEDV = house price.
+
+5. Split dataset
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+Meaning
+Dataset divided into:
+
+Training data → teaches model
+
+Testing data → checks prediction
+
+👉 0.2 means:
+
+20% testing
+
+80% training
+
+6. Create model
+model = LinearRegression()
+👉 Creates Linear Regression model.
+
+7. Train model
+model.fit(X_train, y_train)
+👉 Computer learns patterns from training data.
+
+8. Predict prices
+predictions = model.predict(X_test)
+👉 Predicts house prices.
+
+9. Display predictions
+print(predictions)
+👉 Shows predicted prices.
+
+🔹 Expected Outcome
+✅ Program predicts:
+🏠 House prices
+
+Example output:
+
+[22.5 18.3 30.1 25.4]
+These are predicted prices.
+
+🔹 Simple Understanding of Flow
+Dataset → Train Model → Learn Patterns → Predict Prices
+🔹 How can you modify this practical?
+✅ Change target column
+data['PRICE']
+instead of:
+
+data['MEDV']
+✅ Change testing size
+test_size = 0.3
+👉 30% data for testing.
+
+✅ Use another dataset
+pd.read_csv("newdata.csv")
+✅ Predict another value
+Can predict:
+
+Salary
+
+Marks
+
+Sales
+
+Temperature
+etc.
+
+🔹 Important Terms for Viva
+Term	Meaning
+Machine Learning	Computer learns from data
+Linear Regression	Prediction algorithm
+Dataset	Collection of data
+Feature	Input variable
+Target	Output variable
+Training Data	Data used for learning
+Testing Data	Data used for checking
+Prediction	Estimated output
+Model	Learned algorithm
+🔹 Simple Viva Questions and Answers
+1. What is Linear Regression?
+👉 It is a machine learning algorithm used for prediction.
+
+2. What is the goal of this practical?
+👉 To predict house prices.
+
+3. Which dataset is used?
+👉 Boston Housing Dataset.
+
+4. What is MEDV?
+👉 It is the house price column.
+
+5. What is machine learning?
+👉 Teaching computer to learn from data.
+
+6. What is training data?
+👉 Data used to train model.
+
+7. What is testing data?
+👉 Data used to test model accuracy.
+
+8. Why do we split dataset?
+👉 To train and test model separately.
+
+9. Which library is used for Linear Regression?
+👉 Scikit-learn.
+
+10. What does fit() do?
+👉 Trains the model.
+
+11. What does predict() do?
+👉 Predicts output values.
+
+12. What are features?
+👉 Input variables like rooms, tax, crime rate.
+
+13. What is target variable?
+👉 Output variable to predict.
+
+14. What is regression?
+👉 Predicting continuous numeric values.
+
+15. What is output of this practical?
+👉 Predicted house prices.
+
+🔹 One-Line Exam Explanation
+“This practical uses Linear Regression algorithm to train a machine learning model on Boston Housing Dataset and predict house prices based on different housing features.”
+
+
+Data Analytics II 1. Implement logistic regression using Python/R to perform classification on Social_Network_Ads.csv dataset. 2. Compute Confusion matrix to find TP, FP, TN, FN, Accuracy, Error rate, Precision, Recall on the given dataset.  SAME WITH THIS
+
+Practical Overview: Logistic Regression & Confusion Matrix
+📌 What is this practical about?
+This practical is used to:
+
+Perform classification using Machine Learning
+
+Predict YES/NO type outputs
+
+Understand Logistic Regression
+
+Evaluate model performance using Confusion Matrix
+
+Example:
+👉 Predict whether a person will:
+
+Buy a product or not
+
+Click ad or not
+
+Purchase after seeing social media ad or not
+
+🔹 What is Logistic Regression?
+Logistic Regression is a Machine Learning algorithm used for:
+
+✅ Classification Problems
+
+It predicts categories like:
+
+Yes / No
+
+True / False
+
+Buy / Not Buy
+
+🔹 About Social_Network_Ads Dataset
+Dataset contains information like:
+
+Column	Meaning
+Age	Person age
+EstimatedSalary	Salary
+Purchased	Bought product or not
+👉 Purchased is target/output column.
+
+Values:
+
+1 = Purchased
+
+0 = Not Purchased
+
+🔹 Main Goal of Practical
+✅ Train computer to predict:
+“Will person purchase product or not?”
+
+based on:
+
+Age
+
+Salary
+
+🔹 PART 1 — Logistic Regression
+1. Import libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+What happens?
+👉 Imports required libraries.
+
+2. Load dataset
+data = pd.read_csv("Social_Network_Ads.csv")
+👉 Reads dataset.
+
+You can change dataset name here.
+
+3. Select input and output
+X = data[['Age','EstimatedSalary']]
+y = data['Purchased']
+Meaning
+Variable	Meaning
+X	Input features
+y	Output
+4. Split dataset
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
+👉 Divides data into:
+
+Training data
+
+Testing data
+
+25% used for testing.
+
+5. Create model
+model = LogisticRegression()
+👉 Creates Logistic Regression model.
+
+6. Train model
+model.fit(X_train, y_train)
+👉 Computer learns from dataset.
+
+7. Predict output
+y_pred = model.predict(X_test)
+👉 Predicts:
+
+1 = Purchase
+
+0 = No Purchase
+
+🔹 Expected Outcome
+Example prediction:
+
+[1 0 1 1 0]
+Meaning:
+
+Some users will purchase
+
+Some will not purchase
+
+🔹 PART 2 — Confusion Matrix
+📌 What is Confusion Matrix?
+It is used to check:
+✅ How accurate model predictions are.
+
+🔹 Code
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_test, y_pred)
+print(cm)
+🔹 Example Output
+[[65  3]
+ [ 8 24]]
+🔹 Understanding Matrix
+Predicted No	Predicted Yes
+Actual No	TN	FP
+Actual Yes	FN	TP
+🔹 Important Terms
+✅ TP — True Positive
+👉 Model predicted YES correctly.
+
+Example:
+Person purchased and model also predicted purchased.
+
+✅ TN — True Negative
+👉 Model predicted NO correctly.
+
+Example:
+Person did not purchase and model also predicted no purchase.
+
+✅ FP — False Positive
+👉 Model predicted YES wrongly.
+
+Example:
+Model said purchased but actually not purchased.
+
+✅ FN — False Negative
+👉 Model predicted NO wrongly.
+
+Example:
+Model said not purchased but actually purchased.
+
+🔹 Accuracy Formula
+Accuracy tells:
+“How many predictions are correct?”
+
+Accuracy
+=
+T
+P
++
+T
+N
+T
+P
++
+T
+N
++
+F
+P
++
+F
+N
+Accuracy= 
+TP+TN+FP+FN
+TP+TN
+​
+ 
+Accuracy
+=
+T
+P
++
+T
+N
+T
+P
++
+T
+N
++
+F
+P
++
+F
+N
+Accuracy= 
+TP+TN+FP+FN
+TP+TN
+​
+ 
+
+🔹 Error Rate Formula
+Error Rate
+=
+F
+P
++
+F
+N
+T
+o
+t
+a
+l
+Error Rate= 
+Total
+FP+FN
+​
+ 
+Error Rate
+=
+F
+P
++
+F
+N
+T
+P
++
+T
+N
++
+F
+P
++
+F
+N
+Error Rate= 
+TP+TN+FP+FN
+FP+FN
+​
+ 
+
+🔹 Precision Formula
+Precision tells:
+“How many predicted YES are actually YES?”
+
+Precision
+=
+T
+P
+T
+P
++
+F
+P
+Precision= 
+TP+FP
+TP
+​
+ 
+Precision
+=
+T
+P
+T
+P
++
+F
+P
+Precision= 
+TP+FP
+TP
+​
+ 
+
+🔹 Recall Formula
+Recall tells:
+“How many actual YES are correctly found?”
+
+Recall
+=
+T
+P
+T
+P
++
+F
+N
+Recall= 
+TP+FN
+TP
+​
+ 
+Recall
+=
+T
+P
+T
+P
++
+F
+N
+Recall= 
+TP+FN
+TP
+​
+ 
+
+🔹 How can you modify this practical?
+✅ Change features
+X = data[['Age']]
+or
+
+X = data[['EstimatedSalary']]
+✅ Change target column
+y = data['Buy']
+instead of Purchased.
+
+✅ Change testing size
+test_size = 0.3
+30% testing data.
+
+✅ Use another classification dataset
+Can use:
+
+Diabetes dataset
+
+Spam email dataset
+
+Student pass/fail dataset
+
+🔹 Important Viva Terms
+Term	Meaning
+Classification	Predicting categories
+Logistic Regression	Classification algorithm
+Confusion Matrix	Performance table
+Accuracy	Correct predictions
+Precision	Correct positive predictions
+Recall	Found actual positives
+TP	Correct YES
+TN	Correct NO
+FP	Wrong YES
+FN	Wrong NO
+🔹 Simple Viva Questions and Answers
+1. What is Logistic Regression?
+👉 It is a machine learning algorithm used for classification.
+
+2. What is classification?
+👉 Predicting categories like YES/NO.
+
+3. What is target variable here?
+👉 Purchased column.
+
+4. What does confusion matrix do?
+👉 It checks prediction performance.
+
+5. What is TP?
+👉 Correct positive prediction.
+
+6. What is TN?
+👉 Correct negative prediction.
+
+7. What is FP?
+👉 Wrong positive prediction.
+
+8. What is FN?
+👉 Wrong negative prediction.
+
+9. What is accuracy?
+👉 Percentage of correct predictions.
+
+10. What is precision?
+👉 Correct predicted positives.
+
+11. What is recall?
+👉 Correctly identified actual positives.
+
+12. Why split dataset?
+👉 For training and testing model.
+
+13. What does fit() do?
+👉 Trains the model.
+
+14. What does predict() do?
+👉 Predicts outputs.
+
+15. What is output of this practical?
+👉 Predict whether user purchases product or not.
+
+🔹 One-Line Exam Explanation
+“This practical uses Logistic Regression algorithm to classify whether a user purchases a product or not and uses Confusion Matrix to evaluate model performance using Accuracy, Precision, Recall, TP, TN, FP and FN.”
+
+
+Data Analytics III 1. Implement Simple Naïve Bayes classification algorithm using Python/R on iris.csv dataset. 2. Compute Confusion matrix to find TP, FP, TN, FN, Accuracy, Error rate, Precision, Recall on the given dataset SAME HERE
+
+Practical Overview: Naïve Bayes Classification & Confusion Matrix
+📌 What is this practical about?
+This practical is used to:
+
+Classify flower types using Machine Learning
+
+Learn Naïve Bayes algorithm
+
+Predict flower species
+
+Evaluate model using Confusion Matrix
+
+The computer predicts:
+🌸 Which flower species it is based on flower measurements.
+
+🔹 What is Naïve Bayes?
+Naïve Bayes is a:
+✅ Classification Machine Learning algorithm
+
+It predicts categories like:
+
+Flower type
+
+Spam/Not Spam
+
+Disease/No Disease
+
+It works using:
+📌 Probability
+
+🔹 About Iris Dataset
+Dataset contains flower details:
+
+Feature	Meaning
+Sepal Length	Flower sepal length
+Sepal Width	Flower sepal width
+Petal Length	Flower petal length
+Petal Width	Flower petal width
+Species	Flower type
+🔹 Types of Flowers
+Dataset contains:
+
+Iris-setosa
+
+Iris-versicolor
+
+Iris-virginica
+
+👉 Species is target/output column.
+
+🔹 Main Goal of Practical
+✅ Train computer to:
+Predict flower species using flower measurements.
+
+🔹 PART 1 — Naïve Bayes Classification
+1. Import libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+Meaning
+Library	Use
+pandas	Handle dataset
+sklearn	Machine learning
+2. Load dataset
+data = pd.read_csv("iris.csv")
+👉 Reads iris dataset.
+
+You can change dataset name here.
+
+3. Select input and output
+X = data.drop('Species', axis=1)
+y = data['Species']
+Meaning
+Variable	Meaning
+X	Input features
+y	Output species
+4. Split dataset
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+👉 Divides data into:
+
+Training data
+
+Testing data
+
+20% used for testing.
+
+5. Create model
+model = GaussianNB()
+👉 Creates Naïve Bayes model.
+
+6. Train model
+model.fit(X_train, y_train)
+👉 Computer learns flower patterns.
+
+7. Predict species
+y_pred = model.predict(X_test)
+👉 Predicts flower type.
+
+🔹 Expected Output
+Example:
+
+['Iris-setosa'
+ 'Iris-versicolor'
+ 'Iris-virginica']
+🔹 PART 2 — Confusion Matrix
+📌 What is Confusion Matrix?
+It checks:
+✅ How correctly model predicts species.
+
+🔹 Code
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_test, y_pred)
+print(cm)
+🔹 Example Output
+[[10 0 0]
+ [ 0 9 1]
+ [ 0 2 8]]
+👉 Means:
+
+Most predictions are correct.
+
+🔹 Important Terms
+✅ TP — True Positive
+👉 Correct YES prediction.
+
+✅ TN — True Negative
+👉 Correct NO prediction.
+
+✅ FP — False Positive
+👉 Wrong YES prediction.
+
+✅ FN — False Negative
+👉 Wrong NO prediction.
+
+🔹 Accuracy Formula
+Accuracy
+=
+T
+P
++
+T
+N
+T
+P
++
+T
+N
++
+F
+P
++
+F
+N
+Accuracy= 
+TP+TN+FP+FN
+TP+TN
+​
+ 
+Accuracy
+=
+T
+P
++
+T
+N
+T
+P
++
+T
+N
++
+F
+P
++
+F
+N
+Accuracy= 
+TP+TN+FP+FN
+TP+TN
+​
+ 
+
+🔹 Error Rate Formula
+Error Rate
+=
+F
+P
++
+F
+N
+T
+o
+t
+a
+l
+Error Rate= 
+Total
+FP+FN
+​
+ 
+Error Rate
+=
+F
+P
++
+F
+N
+T
+P
++
+T
+N
++
+F
+P
++
+F
+N
+Error Rate= 
+TP+TN+FP+FN
+FP+FN
+​
+ 
+
+🔹 Precision Formula
+Precision
+=
+T
+P
+T
+P
++
+F
+P
+Precision= 
+TP+FP
+TP
+​
+ 
+Precision
+=
+T
+P
+T
+P
++
+F
+P
+Precision= 
+TP+FP
+TP
+​
+ 
+
+🔹 Recall Formula
+Recall
+=
+T
+P
+T
+P
++
+F
+N
+Recall= 
+TP+FN
+TP
+​
+ 
+Recall
+=
+T
+P
+T
+P
++
+F
+N
+Recall= 
+TP+FN
+TP
+​
+ 
+
+🔹 How can you modify this practical?
+✅ Change dataset
+pd.read_csv("newdata.csv")
+✅ Change target column
+y = data['Type']
+instead of Species.
+
+✅ Change testing size
+test_size = 0.3
+✅ Use another classification dataset
+Can use:
+
+Spam dataset
+
+Diabetes dataset
+
+Student pass/fail dataset
+
+🔹 Important Viva Terms
+Term	Meaning
+Naïve Bayes	Classification algorithm
+Classification	Predicting categories
+Probability	Chance of event
+Dataset	Collection of data
+Feature	Input values
+Target	Output value
+Confusion Matrix	Performance checker
+Accuracy	Correct predictions
+🔹 Simple Viva Questions and Answers
+1. What is Naïve Bayes?
+👉 It is a machine learning classification algorithm.
+
+2. What is classification?
+👉 Predicting categories or classes.
+
+3. Which dataset is used?
+👉 Iris dataset.
+
+4. What is target column?
+👉 Species column.
+
+5. What does GaussianNB mean?
+👉 Gaussian Naïve Bayes model.
+
+6. Why use train_test_split()?
+👉 To divide training and testing data.
+
+7. What does fit() do?
+👉 Trains the model.
+
+8. What does predict() do?
+👉 Predicts output class.
+
+9. What is confusion matrix?
+👉 Table used to evaluate model performance.
+
+10. What is accuracy?
+👉 Percentage of correct predictions.
+
+11. What is precision?
+👉 Correct predicted positive values.
+
+12. What is recall?
+👉 Correctly identified actual positives.
+
+13. What are features in Iris dataset?
+👉 Sepal and petal measurements.
+
+14. What is output of this practical?
+👉 Predicted flower species.
+
+15. Why is Naïve Bayes called probabilistic?
+👉 Because it works using probability.
+
+🔹 One-Line Exam Explanation
+“This practical uses Naïve Bayes classification algorithm on Iris dataset to predict flower species and evaluates prediction performance using Confusion Matrix and Accuracy measures.”
+
+
+1. Extract Sample document and apply following document preprocessing methods: Tokenization, POS Tagging, stop words removal, Stemming and Lemmatization. 2. Create representation of document by calculating Term Frequency and Inverse Document Frequency
+
+Practical Overview: NLP Preprocessing & TF-IDF
+📌 What is this practical about?
+This practical is based on:
+🧠 Natural Language Processing (NLP)
+
+It is used to:
+
+Process text data
+
+Clean documents
+
+Understand words in sentences
+
+Convert text into numerical form for Machine Learning
+
+🔹 What you perform in this practical
+PART 1
+Document preprocessing:
+
+Tokenization
+
+POS Tagging
+
+Stopword Removal
+
+Stemming
+
+Lemmatization
+
+PART 2
+Document representation:
+
+Term Frequency (TF)
+
+Inverse Document Frequency (IDF)
+
+TF-IDF
+
+🔹 What is NLP?
+NLP means:
+👉 Teaching computer to understand human language.
+
+Examples:
+
+Chatbots
+
+Google Translate
+
+Voice assistants
+
+Spam detection
+
+🔹 Sample Document Example
+"This is a simple NLP practical for document preprocessing."
+This sentence is processed step-by-step.
+
+🔹 PART 1 — Document Preprocessing
+✅ 1. Tokenization
+What is it?
+👉 Breaking sentence into words.
+
+Code
+from nltk.tokenize import word_tokenize
+
+text = "This is a simple NLP practical."
+tokens = word_tokenize(text)
+
+print(tokens)
+Output
+['This', 'is', 'a', 'simple', 'NLP', 'practical', '.']
+Simple Meaning
+Sentence → Split into words
+
+✅ 2. POS Tagging
+What is POS?
+POS = Part Of Speech
+
+It identifies:
+
+Noun
+
+Verb
+
+Adjective
+etc.
+
+Code
+from nltk import pos_tag
+
+print(pos_tag(tokens))
+Output
+[('This', 'DT'),
+ ('is', 'VBZ'),
+ ('simple', 'JJ')]
+Meaning
+Tag	Meaning
+NN	Noun
+VB	Verb
+JJ	Adjective
+✅ 3. Stopword Removal
+What are stopwords?
+Common words like:
+
+is
+
+the
+
+a
+
+an
+
+These words do not add important meaning.
+
+Code
+from nltk.corpus import stopwords
+
+stop_words = set(stopwords.words('english'))
+
+filtered = [w for w in tokens if w.lower() not in stop_words]
+
+print(filtered)
+Output
+['simple', 'NLP', 'practical']
+✅ 4. Stemming
+What is stemming?
+👉 Converts words to root form.
+
+Example
+Original	Stemmed
+playing	play
+studies	studi
+Code
+from nltk.stem import PorterStemmer
+
+ps = PorterStemmer()
+
+print(ps.stem("playing"))
+Output
+play
+✅ 5. Lemmatization
+What is lemmatization?
+👉 Converts word into meaningful base word.
+
+Example
+Original	Lemmatized
+better	good
+playing	play
+Code
+from nltk.stem import WordNetLemmatizer
+
+lm = WordNetLemmatizer()
+
+print(lm.lemmatize("playing", pos='v'))
+Output
+play
+🔹 PART 2 — TF-IDF
+📌 Why TF-IDF?
+Computers cannot understand text directly.
+
+TF-IDF converts:
+📝 Text → Numbers
+
+Used in:
+
+Search engines
+
+Text classification
+
+Recommendation systems
+
+✅ Term Frequency (TF)
+Meaning
+👉 How many times a word appears in document.
+
+Formula
+T
+F
+=
+Word Count
+Total Words
+TF= 
+Total Words
+Word Count
+​
+ 
+T
+F
+=
+Word Count
+Total Words
+TF= 
+Total Words
+Word Count
+​
+ 
+
+✅ Inverse Document Frequency (IDF)
+Meaning
+👉 Checks importance of word across documents.
+
+Common words get lower score.
+
+Formula
+I
+D
+F
+=
+log
+⁡
+(
+Total Documents
+Documents containing word
+)
+IDF=log( 
+Documents containing word
+Total Documents
+​
+ )
+I
+D
+F
+=
+log
+⁡
+(
+Total Documents
+Documents containing word
+)
+IDF=log( 
+Documents containing word
+Total Documents
+​
+ )
+
+✅ TF-IDF
+Meaning
+👉 Important words get higher values.
+
+Formula
+T
+F
+I
+D
+F
+=
+T
+F
+×
+I
+D
+F
+TFIDF=TF×IDF
+T
+F
+I
+D
+F
+=
+T
+F
+×
+I
+D
+F
+TFIDF=TF×IDF
+
+🔹 TF-IDF Code
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+documents = [
+    "NLP is interesting",
+    "NLP is useful"
+]
+
+vectorizer = TfidfVectorizer()
+
+result = vectorizer.fit_transform(documents)
+
+print(result.toarray())
+🔹 Expected Output
+[[0.57 0.57 0.57]
+ [0.57 0.57 0.57]]
+👉 Numerical representation of text.
+
+🔹 What is happening in this practical?
+Sentence
+   ↓
+Tokenization
+   ↓
+Remove Stopwords
+   ↓
+Stemming/Lemmatization
+   ↓
+TF-IDF Conversion
+   ↓
+Text converted into numbers
+🔹 How can you modify this practical?
+✅ Change document text
+text = "Artificial Intelligence is powerful"
+✅ Add more documents
+documents = [
+    "AI is future",
+    "Machine learning is useful"
+]
+✅ Change language stopwords
+stopwords.words('english')
+Can change to another language.
+
+🔹 Important Viva Terms
+Term	Meaning
+NLP	Natural Language Processing
+Tokenization	Splitting words
+POS Tagging	Identifying grammar type
+Stopwords	Common unnecessary words
+Stemming	Root word conversion
+Lemmatization	Meaningful base word
+TF	Word frequency
+IDF	Word importance
+TF-IDF	Text to numerical representation
+🔹 Simple Viva Questions and Answers
+1. What is NLP?
+👉 It is processing human language using computers.
+
+2. What is tokenization?
+👉 Splitting sentence into words.
+
+3. What are stopwords?
+👉 Common words like is, the, a.
+
+4. Why remove stopwords?
+👉 To improve text processing.
+
+5. What is POS tagging?
+👉 Identifying noun, verb, adjective etc.
+
+6. What is stemming?
+👉 Converting word to root form.
+
+7. What is lemmatization?
+👉 Converting word into meaningful base form.
+
+8. Difference between stemming and lemmatization?
+👉 Lemmatization gives meaningful words, stemming may not.
+
+9. What is TF?
+👉 Frequency of word in document.
+
+10. What is IDF?
+👉 Importance of word across documents.
+
+11. What is TF-IDF?
+👉 Numerical representation of text.
+
+12. Why use TF-IDF?
+👉 Computers need numbers to process text.
+
+13. Which library is used?
+👉 NLTK and Scikit-learn.
+
+14. What does TfidfVectorizer do?
+👉 Converts text into TF-IDF matrix.
+
+15. What is output of this practical?
+👉 Processed text and TF-IDF values.
+
+🔹 One-Line Exam Explanation
+“This practical performs NLP preprocessing techniques like tokenization, POS tagging, stopword removal, stemming and lemmatization, and converts text documents into numerical TF-IDF representation for analysis.”
+
+
+Data Visualization I 1. Use the inbuilt dataset 'titanic'. The dataset contains 891 rows and contains information about the passengers who boarded the unfortunate Titanic ship. Use the Seaborn library to see if we can find any patterns in the data. 2. Write a code to check how the price of the ticket (column name: 'fare') for each passenger is distributed by plotting a histogram. 
+
+Practical Overview: Data Visualization using Titanic Dataset
+📌 What is this practical about?
+This practical is used to:
+
+Visualize data using graphs
+
+Find hidden patterns in dataset
+
+Understand passenger information of Titanic
+
+Learn Seaborn plotting library
+
+🔹 What is Data Visualization?
+Data Visualization means:
+📊 Showing data using graphs and charts.
+
+It helps to:
+
+Understand data easily
+
+Find trends and patterns
+
+Compare values visually
+
+🔹 About Titanic Dataset
+Titanic dataset contains:
+
+891 passenger records
+
+Information like:
+
+Age
+
+Gender
+
+Ticket Fare
+
+Passenger Class
+
+Survival status
+
+🔹 Main Goal of Practical
+✅ Analyze Titanic passenger data
+✅ Plot graphs using Seaborn
+✅ Check fare distribution using Histogram
+
+🔹 Libraries Used
+Library	Use
+pandas	Handle dataset
+seaborn	Data visualization
+matplotlib	Plot graphs
+🔹 PART 1 — Load Titanic Dataset & Find Patterns
+✅ 1. Import libraries
+import seaborn as sns
+import matplotlib.pyplot as plt
+👉 Imports visualization libraries.
+
+✅ 2. Load Titanic dataset
+data = sns.load_dataset('titanic')
+👉 Loads inbuilt Titanic dataset from Seaborn.
+
+✅ 3. Display dataset
+print(data.head())
+👉 Shows first 5 rows.
+
+🔹 What patterns can we find?
+We can analyze:
+
+Male vs Female survival
+
+Passenger class
+
+Age distribution
+
+Fare distribution
+
+🔹 Example Visualization
+Survival count graph
+sns.countplot(x='survived', data=data)
+plt.show()
+🔹 What this graph shows?
+Value	Meaning
+0	Not survived
+1	Survived
+👉 Helps compare survival counts.
+
+🔹 Another Example
+Gender-wise survival
+sns.countplot(x='sex', hue='survived', data=data)
+plt.show()
+🔹 What this graph shows?
+👉 Compares:
+
+Male survival
+
+Female survival
+
+Usually:
+
+More females survived.
+
+🔹 PART 2 — Histogram of Fare Column
+📌 What is Histogram?
+Histogram is a graph used to:
+✅ Show distribution of numeric values.
+
+It tells:
+
+Which values appear more
+
+Data spread
+
+Frequency
+
+✅ Code
+sns.histplot(data['fare'])
+plt.show()
+🔹 What happens?
+👉 Graph shows:
+
+Distribution of ticket prices
+
+Which fare ranges are common
+
+🔹 Expected Observation
+✅ Most passengers had:
+
+Lower fare tickets
+
+✅ Few passengers had:
+
+Very expensive tickets
+
+🔹 Better Histogram
+sns.histplot(data['fare'], bins=30)
+plt.show()
+🔹 Meaning of bins
+👉 bins=30
+
+Divides graph into 30 groups.
+
+More bins:
+
+More detailed graph.
+
+🔹 What is happening in this practical?
+Load Titanic Dataset
+        ↓
+Analyze passenger data
+        ↓
+Plot graphs using Seaborn
+        ↓
+Find patterns visually
+        ↓
+Plot histogram of fare column
+🔹 How can you modify this practical?
+✅ Change graph column
+sns.countplot(x='class', data=data)
+Shows passenger classes.
+
+✅ Change histogram column
+sns.histplot(data['age'])
+Shows age distribution.
+
+✅ Change bins
+bins=20
+or
+
+bins=50
+✅ Add graph title
+plt.title("Fare Distribution")
+🔹 Important Viva Terms
+Term	Meaning
+Data Visualization	Showing data graphically
+Histogram	Distribution graph
+Seaborn	Visualization library
+Dataset	Collection of data
+Countplot	Count comparison graph
+Fare	Ticket price
+Distribution	Spread of values
+Bins	Histogram groups
+🔹 Simple Viva Questions and Answers
+1. What is data visualization?
+👉 Representing data using graphs and charts.
+
+2. Which dataset is used?
+👉 Titanic dataset.
+
+3. Which library is used for visualization?
+👉 Seaborn and Matplotlib.
+
+4. What is histogram?
+👉 Graph showing distribution of numeric data.
+
+5. What does fare column represent?
+👉 Ticket price of passengers.
+
+6. What is countplot?
+👉 Graph used to count categories.
+
+7. Why use visualization?
+👉 To understand patterns easily.
+
+8. What does sns.load_dataset() do?
+👉 Loads inbuilt Seaborn dataset.
+
+9. What is the use of bins in histogram?
+👉 Divides data into intervals/groups.
+
+10. What does plt.show() do?
+👉 Displays graph.
+
+11. What kind of data does histogram use?
+👉 Numeric data.
+
+12. What does Seaborn library do?
+👉 Creates statistical graphs.
+
+13. What pattern can be found in Titanic dataset?
+👉 Survival patterns and fare distribution.
+
+14. What is output of this practical?
+👉 Visual graphs and histogram.
+
+15. Why is histogram useful?
+👉 To understand data spread and frequency.
+
+🔹 One-Line Exam Explanation
+“This practical uses Seaborn library to visualize Titanic dataset patterns and plots a histogram to analyze the distribution of passenger ticket fares.”
+
+
+Data Visualization II 1. Use the inbuilt dataset 'titanic' as used in the above problem. Plot a box plot for distribution of age with respect to each gender along with the information about whether they survived or not. (Column names : 'sex' and 'age') 2. Write observations on the inference from the above statistics. 
+
+Practical Overview: Box Plot using Titanic Dataset
+📌 What is this practical about?
+This practical is used to:
+
+Visualize age distribution
+
+Compare male and female passengers
+
+Analyze survival information
+
+Learn Box Plot graph
+
+🔹 Main Goal of Practical
+✅ Plot boxplot of:
+
+Age
+
+Gender (sex)
+
+Survival status (survived)
+
+using Titanic dataset.
+
+🔹 What is a Box Plot?
+Box Plot is a graph used to:
+📊 Show data distribution.
+
+It helps to understand:
+
+Minimum value
+
+Maximum value
+
+Median
+
+Spread of data
+
+Outliers
+
+🔹 About Titanic Dataset
+Dataset contains:
+
+Passenger age
+
+Gender
+
+Survival status
+
+Fare
+
+Passenger class
+
+🔹 Columns Used
+Column	Meaning
+sex	Male/Female
+age	Passenger age
+survived	Survival status
+🔹 Survival Values
+Value	Meaning
+0	Not Survived
+1	Survived
+🔹 Libraries Used
+Library	Use
+seaborn	Visualization
+matplotlib	Plot display
+🔹 PART 1 — Plot Box Plot
+✅ 1. Import libraries
+import seaborn as sns
+import matplotlib.pyplot as plt
+✅ 2. Load Titanic dataset
+data = sns.load_dataset('titanic')
+👉 Loads inbuilt Titanic dataset.
+
+✅ 3. Plot Box Plot
+sns.boxplot(x='sex', y='age', hue='survived', data=data)
+
+plt.show()
+🔹 What happens here?
+Parameter	Meaning
+x='sex'	Male/Female groups
+y='age'	Age values
+hue='survived'	Survival comparison
+🔹 Expected Graph Meaning
+Graph compares:
+
+Male survived/not survived
+
+Female survived/not survived
+
+Age distribution
+
+🔹 Understanding Box Plot Parts
+Part	Meaning
+Middle Line	Median
+Box	Middle 50% data
+Whiskers	Data spread
+Dots	Outliers
+🔹 What is Median?
+👉 Middle value of data.
+
+🔹 What are Outliers?
+👉 Very unusual/extreme values.
+
+Example:
+
+Very old passenger age.
+
+🔹 PART 2 — Observations / Inference
+✅ Simple Observations
+1. Female survival rate was higher
+👉 More females survived compared to males.
+
+2. Male passengers had wider age distribution
+👉 Male ages were more spread out.
+
+3. Children had better survival chances
+👉 Lower age passengers survived more.
+
+4. Some outliers are present
+👉 Very high ages appear as dots.
+
+5. Median age differs between groups
+👉 Different passenger groups had different median ages.
+
+🔹 What is happening in this practical?
+Load Titanic Dataset
+        ↓
+Select age, sex, survived columns
+        ↓
+Plot Box Plot
+        ↓
+Compare age distribution
+        ↓
+Analyze survival patterns
+🔹 How can you modify this practical?
+✅ Change graph column
+sns.boxplot(x='class', y='fare', data=data)
+✅ Remove survival comparison
+sns.boxplot(x='sex', y='age', data=data)
+✅ Add graph title
+plt.title("Age Distribution by Gender")
+✅ Change dataset
+sns.load_dataset('tips')
+🔹 Important Viva Terms
+Term	Meaning
+Box Plot	Distribution graph
+Median	Middle value
+Outlier	Extreme value
+Distribution	Spread of data
+Seaborn	Visualization library
+Hue	Category coloring
+Dataset	Collection of data
+🔹 Simple Viva Questions and Answers
+1. What is a box plot?
+👉 A graph showing data distribution.
+
+2. Which dataset is used?
+👉 Titanic dataset.
+
+3. Which library is used?
+👉 Seaborn library.
+
+4. What does hue parameter do?
+👉 Adds category comparison using colors.
+
+5. What does sex column contain?
+👉 Male and Female passengers.
+
+6. What does age column represent?
+👉 Passenger age.
+
+7. What does survived column mean?
+👉 Survival status.
+
+8. What is median in box plot?
+👉 Middle value of data.
+
+9. What are outliers?
+👉 Extreme unusual values.
+
+10. What does box represent?
+👉 Middle 50% of data.
+
+11. Why use box plot?
+👉 To compare data distributions.
+
+12. What does plt.show() do?
+👉 Displays graph.
+
+13. What observation was found?
+👉 More females survived.
+
+14. What kind of data is shown in box plot?
+👉 Numerical data distribution.
+
+15. What is output of this practical?
+👉 Box plot visualization and observations.
+
+🔹 One-Line Exam Explanation
+“This practical uses Seaborn box plot to visualize age distribution of Titanic passengers based on gender and survival status and analyzes patterns from the graph.”
+
+
+ Data Visualization III Download the Iris flower dataset or any other dataset into a DataFrame. (e.g., https://archive.ics.uci.edu/ml/datasets/Iris ). Scan the dataset and give the inference as: 1. List down the features and their types (e.g., numeric, nominal) available in the dataset. 2. Create a histogram for each feature in the dataset to illustrate the feature distributions. 3. Create a boxplot for each feature in the dataset. 4. Compare distributions and identify outliers. 
+
+Practical Overview: Iris Dataset Visualization & Analysis
+📌 What is this practical about?
+This practical is used to:
+
+Analyze dataset features
+
+Understand data types
+
+Visualize data using graphs
+
+Detect outliers
+
+Compare feature distributions
+
+Dataset used:
+🌸 Iris Flower Dataset
+
+🔹 Main Goal of Practical
+✅ Load Iris dataset
+✅ Check features and data types
+✅ Plot Histograms
+✅ Plot Boxplots
+✅ Find outliers and compare distributions
+
+🔹 About Iris Dataset
+Iris dataset contains flower information.
+
+Features:
+
+Feature	Meaning
+SepalLengthCm	Sepal length
+SepalWidthCm	Sepal width
+PetalLengthCm	Petal length
+PetalWidthCm	Petal width
+Species	Flower type
+🔹 Types of Flowers
+Iris-setosa
+
+Iris-versicolor
+
+Iris-virginica
+
+🔹 Libraries Used
+Library	Use
+pandas	Dataset handling
+matplotlib	Plot graphs
+seaborn	Visualization
+🔹 PART 1 — Load Dataset and Check Features
+✅ 1. Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+✅ 2. Load dataset
+data = pd.read_csv("Iris.csv")
+👉 Reads Iris dataset.
+
+✅ 3. Display first rows
+print(data.head())
+✅ 4. Check feature types
+print(data.dtypes)
+🔹 Expected Output
+Feature	Type
+SepalLengthCm	Numeric
+SepalWidthCm	Numeric
+PetalLengthCm	Numeric
+PetalWidthCm	Numeric
+Species	Nominal/Categorical
+🔹 Meaning of Types
+Type	Meaning
+Numeric	Number values
+Nominal	Category names
+🔹 PART 2 — Histogram for Each Feature
+📌 What is Histogram?
+Histogram shows:
+📊 Distribution of values
+
+It tells:
+
+Frequency
+
+Spread
+
+Common ranges
+
+✅ Code
+data.hist(figsize=(10,10))
+
+plt.show()
+🔹 What happens?
+👉 Histograms created for:
+
+Sepal Length
+
+Sepal Width
+
+Petal Length
+
+Petal Width
+
+🔹 What can we observe?
+✅ Which values appear most
+✅ Data spread
+✅ Symmetry of data
+
+🔹 PART 3 — Boxplot for Each Feature
+📌 What is Boxplot?
+Boxplot shows:
+
+Median
+
+Spread
+
+Outliers
+
+✅ Code
+for column in data.columns[:-1]:
+    
+    sns.boxplot(y=data[column])
+    
+    plt.show()
+🔹 What happens?
+👉 Separate boxplot for each numeric feature.
+
+🔹 Understanding Boxplot
+Part	Meaning
+Middle Line	Median
+Box	Middle 50% data
+Whiskers	Data range
+Dots	Outliers
+🔹 PART 4 — Compare Distribution & Identify Outliers
+📌 What are Outliers?
+👉 Extreme unusual values.
+
+Example:
+
+Very high or low measurements.
+
+🔹 Observations
+✅ Sepal Width may contain outliers
+👉 Some values appear far away from rest.
+
+✅ Petal Length distribution is wider
+👉 Values spread more.
+
+✅ Histograms show feature frequency
+👉 Some features are normally distributed.
+
+✅ Boxplots help detect outliers easily
+👉 Dots outside whiskers are outliers.
+
+🔹 What is happening in this practical?
+Load Iris Dataset
+        ↓
+Check feature names and types
+        ↓
+Plot Histograms
+        ↓
+Plot Boxplots
+        ↓
+Compare distributions
+        ↓
+Find outliers
+🔹 How can you modify this practical?
+✅ Change dataset
+pd.read_csv("newdata.csv")
+✅ Plot only one histogram
+data['SepalLengthCm'].hist()
+✅ Plot only one boxplot
+sns.boxplot(y=data['PetalWidthCm'])
+✅ Change graph size
+figsize=(15,15)
+✅ Add titles
+plt.title("Sepal Length Distribution")
+🔹 Important Viva Terms
+Term	Meaning
+Histogram	Distribution graph
+Boxplot	Graph showing spread and outliers
+Outlier	Extreme value
+Numeric Data	Number data
+Nominal Data	Category data
+Distribution	Spread of values
+Median	Middle value
+Feature	Dataset column
+🔹 Simple Viva Questions and Answers
+1. Which dataset is used?
+👉 Iris dataset.
+
+2. What is histogram?
+👉 Graph showing value distribution.
+
+3. What is boxplot?
+👉 Graph showing spread and outliers.
+
+4. What are outliers?
+👉 Extreme unusual values.
+
+5. Which features are numeric?
+👉 Sepal and petal measurements.
+
+6. Which feature is nominal?
+👉 Species column.
+
+7. Why use histograms?
+👉 To understand feature distribution.
+
+8. Why use boxplots?
+👉 To detect outliers and spread.
+
+9. Which library is used for visualization?
+👉 Seaborn and Matplotlib.
+
+10. What does data.hist() do?
+👉 Creates histograms for all numeric columns.
+
+11. What does plt.show() do?
+👉 Displays graph.
+
+12. What does dtypes show?
+👉 Data types of features.
+
+13. What is median?
+👉 Middle value of data.
+
+14. What is distribution?
+👉 Spread of data values.
+
+15. What is output of this practical?
+👉 Histograms, boxplots and dataset analysis.
+
+🔹 One-Line Exam Explanation
+“This practical analyzes the Iris dataset by identifying feature types, visualizing feature distributions using histograms and boxplots, and detecting outliers through graphical analysis.”
+
+

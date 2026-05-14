@@ -1,0 +1,66 @@
+```python id="95p2dk"
+# ==========================================
+# Data Visualization - Titanic Dataset
+# ==========================================
+
+# Import Libraries
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic Dataset
+df = sns.load_dataset('titanic')
+
+# ==========================================
+# Display First 5 Rows
+# ==========================================
+
+print("First 5 Rows:\n")
+print(df.head())
+
+# ==========================================
+# Dataset Information
+# ==========================================
+
+print("\nDataset Information:\n")
+df.info()
+
+# ==========================================
+# 1. Find Patterns in Data
+# ==========================================
+
+# Survival Count
+sns.countplot(x='survived', data=df)
+
+plt.title("Survival Count")
+
+plt.show()
+
+# Passenger Class Count
+sns.countplot(x='class', data=df)
+
+plt.title("Passenger Class Count")
+
+plt.show()
+
+# Survival Based on Gender
+sns.countplot(x='sex', hue='survived', data=df)
+
+plt.title("Survival Based on Gender")
+
+plt.show()
+
+# ==========================================
+# 2. Histogram of Fare
+# ==========================================
+
+plt.hist(df['fare'], bins=30)
+
+plt.title("Fare Distribution")
+
+plt.xlabel("Fare")
+
+plt.ylabel("Number of Passengers")
+
+plt.show()
+```

@@ -1,0 +1,102 @@
+
+# =========================================
+# Data Wrangling II - Academic Performance
+# =========================================
+
+# Import Libraries
+import pandas as pd
+import numpy as np
+
+# Create Dataset
+data = {
+    "Name": ["Amit", "Neha", "Raj", "Pooja", "Karan",
+             "Sneha", "Riya", "Arjun", "Priya", "Vikas"],
+
+    "Maths": [78, 85, np.nan, 92, 35,
+              88, 150, 76, 95, 89],
+
+    "Science": [67, 90, 80, np.nan, 45,
+                85, 95, 72, 91, 87],
+
+    "Percentage": [72, 88, 79, 91, 40,
+                   84, 98, 74, 93, 86]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Display Original Dataset
+print("Original Dataset:\n")
+print(df)
+
+# =========================================
+# 1. Handling Missing Values
+# =========================================
+
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Fill missing values with mean
+df["Maths"] = df["Maths"].fillna(df["Maths"].mean())
+df["Science"] = df["Science"].fillna(df["Science"].mean())
+
+print("\nDataset After Handling Missing Values:\n")
+print(df)
+
+# =========================================
+# 2. Detect and Handle Outliers
+# =========================================
+
+# Calculate Quartiles
+Q1 = df["Maths"].quantile(0.25)
+Q3 = df["Maths"].quantile(0.75)
+
+# Calculate IQR
+IQR = Q3 - Q1
+
+# Find Limits
+lower_limit = Q1 - 1.5 * IQR
+upper_limit = Q3 + 1.5 * IQR
+
+print("\nLower Limit:", lower_limit)
+print("Upper Limit:", upper_limit)
+
+# Detect Outliers
+outliers = df[
+    (df["Maths"] < lower_limit) |
+    (df["Maths"] > upper_limit)
+]
+
+print("\nOutliers:\n")
+print(outliers)
+
+# Replace Outliers with Median
+median = df["Maths"].median()
+
+df["Maths"] = np.where(
+    (df["Maths"] < lower_limit) |
+    (df["Maths"] > upper_limit),
+    median,
+    df["Maths"]
+)
+
+print("\nDataset After Removing Outliers:\n")
+print(df)
+
+# =========================================
+# 3. Data Transformation
+# =========================================
+
+# Convert Percentage to CGPA
+df["CGPA"] = df["Percentage"] / 9.5
+
+print("\nDataset After Transformation:\n")
+print(df)
+
+# =========================================
+# Final Dataset Information
+# =========================================
+
+print("\nDataset Information:\n")
+df.info()
+```

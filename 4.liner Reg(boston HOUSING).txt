@@ -1,0 +1,63 @@
+# ==========================================
+# Linear Regression - Boston Housing Dataset
+# ==========================================
+
+# Import Libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+
+# Load Dataset
+df = pd.read_csv("HousingData.csv")
+
+# Display First 5 Rows
+print("First 5 Rows:\n")
+print(df.head())
+
+# Check Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Remove Missing Values
+df = df.dropna()
+
+# Input Features (X)
+X = df.drop("MEDV", axis=1)
+
+# Output Variable (y)
+y = df["MEDV"]
+
+# Split Dataset into Training and Testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create Linear Regression Model
+model = LinearRegression()
+
+# Train Model
+model.fit(X_train, y_train)
+
+# Predict House Prices
+y_pred = model.predict(X_test)
+
+# Display Predicted Values
+print("\nPredicted Prices:\n")
+print(y_pred)
+
+# Model Accuracy using RMSE
+mse = mean_squared_error(y_test, y_pred)
+
+rmse = mse ** 0.5
+
+print("\nRoot Mean Squared Error:")
+print(rmse)
+
+# Model Coefficients
+print("\nModel Coefficients:\n")
+print(model.coef_)
+
+# Intercept
+print("\nIntercept:")
+print(model.intercept_)

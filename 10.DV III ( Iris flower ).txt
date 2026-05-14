@@ -1,0 +1,94 @@
+# ==========================================
+# Iris Dataset Analysis
+# ==========================================
+
+# Import Libraries
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Iris Dataset
+df = sns.load_dataset('iris')
+
+# ==========================================
+# Display Dataset
+# ==========================================
+
+print("First 5 Rows:\n")
+print(df.head())
+
+# ==========================================
+# Number of Features and Data Types
+# ==========================================
+
+print("\nNumber of Features:")
+print(len(df.columns))
+
+print("\nFeature Names:")
+print(df.columns)
+
+print("\nData Types:")
+print(df.dtypes)
+
+# ==========================================
+# Summary Statistics
+# ==========================================
+
+print("\nSummary Statistics:\n")
+print(df.describe())
+
+# Minimum Values
+print("\nMinimum Values:\n")
+print(df.min(numeric_only=True))
+
+# Maximum Values
+print("\nMaximum Values:\n")
+print(df.max(numeric_only=True))
+
+# Mean
+print("\nMean:\n")
+print(df.mean(numeric_only=True))
+
+# Standard Deviation
+print("\nStandard Deviation:\n")
+print(df.std(numeric_only=True))
+
+# Variance
+print("\nVariance:\n")
+print(df.var(numeric_only=True))
+
+# Range
+print("\nRange:\n")
+print(
+    df.max(numeric_only=True) -
+    df.min(numeric_only=True)
+)
+
+# Percentiles
+print("\nPercentiles:\n")
+print(
+    df.quantile([0.25, 0.50, 0.75],
+    numeric_only=True)
+)
+
+# ==========================================
+# Histograms
+# ==========================================
+
+df.hist(figsize=(10,8))
+
+plt.suptitle("Histogram of Iris Features")
+
+plt.show()
+
+# ==========================================
+# Combined Boxplot
+# ==========================================
+
+plt.figure(figsize=(10,6))
+
+sns.boxplot(data=df)
+
+plt.title("Boxplot of Iris Features")
+
+plt.show()

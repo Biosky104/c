@@ -1,0 +1,122 @@
+# ==========================================
+# Descriptive Statistics and Visualization
+# ==========================================
+
+# Import Libraries
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# ==========================================
+# Part A : Employee Salary Dataset
+# ==========================================
+
+# Load Dataset
+df = pd.read_csv("Social_Network_Ads.csv")
+
+# Display First 5 Rows
+print("First 5 Rows:\n")
+
+print(df.head())
+
+# ==========================================
+# Summary Statistics
+# ==========================================
+
+print("\nSummary Statistics:\n")
+
+print(df.describe())
+
+# Mean
+print("\nMean:")
+print(df['EstimatedSalary'].mean())
+
+# Median
+print("\nMedian:")
+print(df['EstimatedSalary'].median())
+
+# Mode
+print("\nMode:")
+print(df['EstimatedSalary'].mode()[0])
+
+# Standard Deviation
+print("\nStandard Deviation:")
+print(df['EstimatedSalary'].std())
+
+# Variance
+print("\nVariance:")
+print(df['EstimatedSalary'].var())
+
+# ==========================================
+# Grouped Statistics
+# ==========================================
+
+# Check column names
+print("\nColumn Names:\n")
+
+print(df.columns)
+
+# If Gender column exists
+if 'Gender' in df.columns:
+
+    print("\nGrouped Statistics by Gender:\n")
+
+    print(
+        df.groupby('Gender')['EstimatedSalary']
+        .agg(['mean', 'median', 'std', 'min', 'max'])
+    )
+
+    # ==========================================
+    # Bar Plot
+    # ==========================================
+
+    sns.barplot(
+        x='Gender',
+        y='EstimatedSalary',
+        data=df
+    )
+
+    plt.title("Salary by Gender")
+
+    plt.show()
+
+    # ==========================================
+    # Box Plot
+    # ==========================================
+
+    sns.boxplot(
+        x='Gender',
+        y='EstimatedSalary',
+        data=df
+    )
+
+    plt.title("Salary by Gender")
+
+    plt.show()
+
+else:
+    print("\nGender column not found in dataset.")
+
+# ==========================================
+# Part B : Iris Dataset
+# ==========================================
+
+iris = sns.load_dataset('iris')
+
+print("\nIris Dataset Statistics:\n")
+
+print(iris.groupby('species').describe())
+
+# ==========================================
+# Bar Plot
+# ==========================================
+
+sns.barplot(
+    x='species',
+    y='sepal_length',
+    data=iris
+)
+
+plt.title("Sepal Length by Species")
+
+plt.show()

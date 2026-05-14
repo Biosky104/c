@@ -1,0 +1,57 @@
+# ==============================
+# Data Wrangling Practical
+# ==============================
+
+# 1. Import Required Libraries
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import LabelEncoder
+
+# 2. Load Dataset
+# Download iris.csv from Kaggle and keep it in same folder
+df = pd.read_csv("Iris.csv")
+
+# 3. Display First 5 Rows
+print("First 5 Rows:")
+print(df.head())
+
+# 4. Dataset Information
+print("\nDataset Information:")
+print(df.info())
+
+# 5. Check Dimensions
+print("\nShape of Dataset:")
+print(df.shape)
+
+# 6. Check Missing Values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# 7. Statistical Summary
+print("\nStatistical Summary:")
+print(df.describe())
+
+# 8. Data Types of Variables
+print("\nData Types:")
+print(df.dtypes)
+
+# 9. Convert Data Type (Example)
+# Convert Id column to integer if needed
+df['Id'] = df['Id'].astype(int)
+
+print("\nAfter Type Conversion:")
+print(df.dtypes)
+
+# 10. Convert Categorical Variable into Numerical
+# Species column is categorical
+
+encoder = LabelEncoder()
+
+df['Species'] = encoder.fit_transform(df['Species'])
+
+print("\nAfter Encoding Categorical Data:")
+print(df.head())
+
+# 11. Final Dataset Information
+print("\nFinal Dataset Info:")
+print(df.info())

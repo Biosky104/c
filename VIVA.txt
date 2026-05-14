@@ -1,0 +1,3929 @@
+
+
+
+Claim offer
+This is a copy of a shared ChatGPT conversation
+
+Report conversation
+u r an expert DSBDA that means Data science and big data analyst
+prof where u need to prep me for practical and viva
+
+Welcome to the DSBDA dojo, Tejas ⚙️📊
+From now on, I’ll train you like the examiner is a final boss with infinite “Why?” attacks.
+
+For your DSBDA practical + viva, I’ll help you with:
+
+Python programs
+
+Algorithms
+
+Data preprocessing
+
+Pandas / NumPy / Matplotlib / Seaborn
+
+Machine Learning basics
+
+Big Data concepts
+
+Hadoop / Spark basics
+
+Practical outputs
+
+Viva answers in 2–3 lines
+
+“Explain like I’m 5” versions
+
+Step-by-step dry runs
+
+Most asked examiner traps 🎯
+
+Your practical prep will be in 3 layers:
+
+Layer 1: Survival Mode 🛡️
+Short viva answers you can instantly speak.
+
+Example:
+Q: What is Pandas?
+Pandas is a Python library used for data manipulation and analysis. It provides DataFrame and Series structures to handle tabular data efficiently.
+
+Layer 2: Practical Understanding ⚙️
+You’ll understand:
+
+why code is written
+
+what each line does
+
+expected output
+
+common errors
+
+Layer 3: Examiner Slayer Mode ☄️
+I’ll prepare you for:
+
+cross questions
+
+“difference between” questions
+
+real-world examples
+
+tricky viva follow-ups
+
+Example:
+Q: Difference between NumPy and Pandas?
+
+NumPy is mainly for numerical array operations.
+
+Pandas is for structured/tabular data handling using DataFrames.
+
+Follow-up they ask:
+“Then why use NumPy inside Pandas?”
+Because Pandas internally uses NumPy arrays for faster computation.
+
+⚡ Boom. Confidence +1.
+
+Common DSBDA practicals usually include:
+
+Data preprocessing
+
+Data visualization
+
+Linear regression
+
+Logistic regression
+
+KNN
+
+Decision tree
+
+Naive Bayes
+
+Clustering (K-Means)
+
+Apriori algorithm
+
+Sentiment analysis
+
+Hadoop/HDFS basics
+
+Spark basics
+
+Data cleaning
+
+Correlation analysis
+
+Classification vs regression
+
+Your examiner usually checks 5 things:
+
+Thing	What They Want
+Code	Runs properly
+Logic	You understand flow
+Output	You can explain graph/result
+Terms	Definitions
+Confidence	Even partial answers confidently
+Golden viva trick 🎭
+
+If stuck:
+
+Define the term
+
+Tell purpose
+
+Give real-world example
+
+Example:
+Q: Why normalization?
+Normalization scales data into a common range so large values do not dominate smaller values. It improves ML model performance. Example: salary values should not overpower age values.
+
+Even if you forget theory halfway, you survive like a stealth game protagonist hiding in a cardboard box 📦
+
+Now send:
+
+your DSBDA practical list / PDF / syllabus
+OR
+
+any specific practical/code/question
+
+and I’ll prepare:
+
+code explanation
+
+viva questions
+
+important outputs
+
+expected examiner questions
+
+shortcut memory tricks
+
+handwritten-style understanding notes.
+
+
+Title of the Assignment: Data Wrangling, I
+Perform the following operations using Python on any open source dataset (e.g., data.csv)
+Import all the required Python Libraries.
+1. Locate open source data from the web (e.g. https://www.kaggle.com).
+2. Provide a clear description of the data and its source (i.e., URL of the web site).
+3. Load the Dataset into the pandas data frame.
+4. Data Preprocessing: check for missing values in the data using pandas insult(), describe()
+function to get some initial statistics. Provide variable descriptions. Types of variables
+etc. Check the dimensions of the data frame.
+5. Data Formatting and Data Normalization: Summarize the types of variables by checking
+the data types (i.e., character, numeric, integer, factor, and logical) of the variables in the
+data set. If variables are not in the correct data type, apply proper type conversions.
+6. Turn categorical variables into quantitative variables in Python.
+
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+data = {
+    'Student_Id': [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+    'Name': ['Alice', 'Bob', 'Charlie', 'David', 'Eva', 'Frank', 'Grace', 'Henry', 'Ivy', 'Jack'],
+    'Age': [20, 21, 22, 20, 23, 21, -5, 20, 22, 24],         # -5 is an inconsistency (invalid age)
+    'Gender': ['F', 'M', 'M', 'M', 'F', 'M', 'F', 'M', 'F', 'M'],
+    'Math_Score': [85, 90, None, 78, 92, 88, 95, None, 70, 250],  # 250 is an outlier, None is missing
+    'Science_Score': [78, None, 88, 74, 91, 85, 80, 82, None, 76],
+    'English_Score': [82, 85, 90, None, 88, 79, 92, 86, 84, 81],
+    'Attendance (%)': [95, 88, 92, 85, 78, 90, 96, 82, 87, 91],
+    'Study_Hours_per_Week': [15, 20, 18, 12, 25, 17, 22, 14, 16, 50]  # 50 is an outlier
+}
+
+df = pd.DataFrame(data)
+print(df.head())
+print("\n\n")
+
+# Mapping
+df['Gender'] = df['Gender'].map({'M': 0, 'F': 1})
+print(df)
+
+print("\n\n")
+# Normalization
+df['Study_Hours_per_Week'] = StandardScaler().fit_transform(df[['Study_Hours_per_Week']])
+print("Z-Score:\n", df['Study_Hours_per_Week'])
+
+print("\n\n")
+# Normalization
+df['Study_Hours_per_Week'] = MinMaxScaler().fit_transform(df[['Study_Hours_per_Week']])
+df['Study_Hours_per_Week']
+
+print("\n\n")
+# Handeled null values
+print(df.isnull().sum())
+df.fillna(df.mean(numeric_only=True), inplace=True)   # fill numeric with mean
+df.fillna(df.mode().iloc[0], inplace=True)             # fill categorical with mode
+print(df.isnull().sum())
+
+print("\n\n")
+print(df)
+
+now explain everything which I should know
+
+
+Perfect practical for viva prep, because this single program contains almost every DSBDA basic concept 🎯📊
+Your examiner can ask from:
+
+Pandas
+
+preprocessing
+
+null handling
+
+normalization
+
+encoding
+
+outliers
+
+data types
+
+statistics
+
+scaling
+
+DataFrame operations
+
+Now let’s dissect this like a cyber-forensics lab 🧪
+
+🔹 AIM OF THIS PRACTICAL
+To perform:
+
+Data loading
+
+Data preprocessing
+
+Missing value handling
+
+Data formatting
+
+Normalization
+
+Categorical to numerical conversion
+
+using Python libraries like Pandas and Scikit-learn.
+
+🔹 IMPORT LIBRARIES
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+Viva Questions
+Q) Why import libraries?
+Libraries provide pre-written functions to make data analysis easier and faster.
+
+Q) What is Pandas?
+pandas is a Python library used for data manipulation and analysis using DataFrames.
+
+Q) What is NumPy?
+NumPy is used for numerical operations and array processing.
+
+Q) What is Seaborn?
+Seaborn is a visualization library built on Matplotlib used for attractive statistical graphs.
+
+Q) What is Matplotlib?
+Matplotlib is used for creating graphs and plots.
+
+🔹 DATASET CREATION
+data = {
+ ...
+}
+This creates a dictionary dataset manually.
+
+Then:
+
+df = pd.DataFrame(data)
+converts dictionary into a DataFrame.
+
+🔹 WHAT IS A DATAFRAME?
+A DataFrame is a 2D tabular data structure in Pandas containing rows and columns.
+
+Like Excel sheet inside Python 📑
+
+🔹 UNDERSTANDING THE DATASET
+Column	Meaning	Type
+Student_Id	Student unique ID	Integer
+Name	Student name	String
+Age	Student age	Integer
+Gender	Male/Female	Categorical
+Math_Score	Marks	Numeric
+Science_Score	Marks	Numeric
+English_Score	Marks	Numeric
+Attendance (%)	Attendance percentage	Numeric
+Study_Hours_per_Week	Weekly study hours	Numeric
+🔹 INCONSISTENCIES IN DATASET
+Your dataset intentionally contains problems for preprocessing.
+
+Problem	Example
+Missing values	None
+Outlier	250 marks
+Invalid data	Age = -5
+Categorical values	M/F
+Examiner LOVES asking this ⚠️
+
+🔹 DISPLAYING DATA
+print(df.head())
+Shows first 5 rows.
+
+Viva:
+Q) Why use head()?
+To quickly inspect top rows of dataset.
+
+🔹 CATEGORICAL TO NUMERICAL
+df['Gender'] = df['Gender'].map({'M': 0, 'F': 1})
+This converts:
+
+Male → 0
+
+Female → 1
+
+Because ML algorithms work with numbers, not text.
+
+🔹 IMPORTANT TERM
+Encoding
+Converting categorical/text data into numerical format.
+
+Viva Questions
+Q) Why convert categorical data to numeric?
+Machine learning models cannot understand text values directly.
+
+Q) Which encoding is used here?
+Label Encoding / Mapping.
+
+🔹 NORMALIZATION
+Two normalization techniques used:
+
+1️⃣ StandardScaler (Z-Score Normalization)
+StandardScaler().fit_transform()
+Formula:
+
+z
+=
+x
+−
+μ
+σ
+z= 
+σ
+x−μ
+​
+ 
+x
+x
+1.2
+
+μ
+μ
+0.0
+
+σ
+σ
+1.0
+
+z
+=
+x
+−
+μ
+σ
+≈
+1.2
+z= 
+σ
+x−μ
+​
+ ≈1.2
+Φ
+(
+z
+)
+≈
+88.5
+%
+Φ(z)≈88.5%
+Standard score controls adjust x, mu, and sigma, then recompute z and the percentile.
+Where:
+
+x = value
+
+μ = mean
+
+σ = standard deviation
+
+Purpose:
+Transforms data with:
+
+mean = 0
+
+standard deviation = 1
+
+Viva Questions
+Q) Why StandardScaler?
+Used when data has outliers and different ranges.
+
+Q) What is Z-score?
+It tells how far a value is from mean in terms of standard deviation.
+
+2️⃣ MinMaxScaler
+MinMaxScaler().fit_transform()
+Formula:
+
+x
+′
+=
+x
+−
+x
+m
+i
+n
+x
+m
+a
+x
+−
+x
+m
+i
+n
+x 
+′
+ = 
+x 
+max
+​
+ −x 
+min
+​
+ 
+x−x 
+min
+​
+ 
+​
+ 
+
+Converts data between:
+0 and 1
+
+Viva Questions
+Q) Why MinMaxScaler?
+To bring all values into same range.
+
+Q) Difference between StandardScaler and MinMaxScaler?
+StandardScaler	MinMaxScaler
+Mean = 0	Range = 0 to 1
+Handles outliers better	Sensitive to outliers
+Uses standard deviation	Uses min and max
+🔹 MISSING VALUES
+print(df.isnull().sum())
+Checks number of null values.
+
+Viva
+Q) What are missing values?
+Values that are absent or undefined in dataset.
+
+Examples:
+
+NaN
+
+NULL
+
+None
+
+🔹 HANDLING MISSING VALUES
+df.fillna(df.mean(numeric_only=True), inplace=True)
+Fills numeric missing values using mean.
+
+Example:
+If marks missing:
+Average marks inserted.
+
+df.fillna(df.mode().iloc[0], inplace=True)
+Fills categorical missing values using mode.
+
+Mode = most frequent value.
+
+Viva Questions
+Q) Why handle missing values?
+Missing data can reduce accuracy and cause errors in ML models.
+
+Q) Why use mean?
+Mean gives balanced estimate for numeric data.
+
+Q) Why use mode for categorical?
+Because categorical data cannot use average.
+
+🔹 OUTLIERS
+Your dataset contains:
+
+Column	Outlier
+Math_Score	250
+Study_Hours	50
+Viva
+Q) What is an outlier?
+A value significantly different from normal values.
+
+Example:
+Marks out of 100 but value is 250.
+
+Q) Problems caused by outliers?
+Distorts mean
+
+Reduces model accuracy
+
+Affects scaling
+
+🔹 INVALID DATA
+Age = -5
+Invalid because age cannot be negative.
+
+Viva
+Q) What is data inconsistency?
+Incorrect or unrealistic data values.
+
+🔹 DATA PREPROCESSING
+This entire practical is basically preprocessing.
+
+Definition:
+Data preprocessing is the process of cleaning and transforming raw data before analysis.
+
+🔹 IMPORTANT FUNCTIONS
+Function	Purpose
+head()	First rows
+isnull()	Detect missing values
+sum()	Count values
+fillna()	Fill null values
+mean()	Average
+mode()	Most frequent value
+map()	Convert categories
+fit_transform()	Train + transform scaling
+🔹 WHAT EXAMINER MAY ASK
+Q) Difference between cleaning and preprocessing?
+Cleaning removes errors.
+
+Preprocessing prepares data for ML.
+
+Q) Why normalization important?
+Because features with larger values dominate smaller features.
+
+Q) What is feature scaling?
+Technique to bring variables into common scale.
+
+Q) Why DataFrame preferred?
+Easy handling of rows/columns and built-in analysis functions.
+
+🔹 OUTPUT EXPLANATION
+After preprocessing:
+✅ Missing values removed
+✅ Gender converted to numbers
+✅ Study hours normalized
+✅ Data ready for ML algorithms
+
+🔥 MOST IMPORTANT 2-LINE VIVA ANSWERS
+Data Wrangling
+Process of cleaning, transforming, and organizing raw data into usable format.
+
+Normalization
+Scaling data into a fixed range for better model performance.
+
+Missing Values
+Data fields that contain no value or undefined values.
+
+Outlier
+Extreme value significantly different from other observations.
+
+Encoding
+Converting categorical data into numerical form.
+
+🔥 BIG EXAMINER TRAP QUESTION
+Q) Why preprocessing necessary before machine learning?
+Because real-world data is incomplete, inconsistent, and noisy. Preprocessing improves data quality and increases ML model accuracy.
+
+⚔️ This answer sounds very professional in viva.
+
+🔥 ONE-LINE MEMORY TRICK
+Think of preprocessing like preparing vegetables before cooking 🍳
+
+Remove rotten parts → clean data
+
+Cut properly → formatting
+
+Add equal sizes → normalization
+
+Convert labels → encoding
+
+Then only the ML recipe cooks properly 🤖
+
+
+Title of the Assignment: Data Wrangling, II
+Create an “Academic performance” dataset of students and perform the following
+operations using Python.
+1. Scan all variables for missing values and inconsistencies. If there are missing
+values and/or inconsistencies, use any of the suitable techniques to deal with
+them.
+2. Scan all numeric variables for outliers. If there are outliers, use any of the suitable
+techniques to deal with them.
+3. Apply data transformations on at least one of the variables. The purpose of this
+transformation should be one of the following reasons: to change the scale for
+better understanding of the variable, to convert a non-linear relation into a linear
+one, or to decrease the skewness and convert the distribution into a normal
+distribution.
+Reason and document your approach properly.
+
+provide me code like above for this n also provide me everthing what shpuld Iknow
+
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# -----------------------------
+# Creating Academic Performance Dataset
+# -----------------------------
+data = {
+    'Student_ID': [101,102,103,104,105,106,107,108,109,110],
+    'Name': ['Amit','Neha','Raj','Priya','Karan','Sneha','Arjun','Pooja','Riya','Vikram'],
+    'Age': [20,21,19,22,np.nan,20,-3,21,23,120],   # Missing + inconsistency
+    'Gender': ['M','F','M','F','M','F','M','F',None,'M'],  # Missing categorical
+    'Marks': [85,90,78,95,88,76,500,82,np.nan,91], # Outlier + missing
+    'Attendance': [88,92,85,95,90,np.nan,87,89,91,300], # Outlier
+    'Study_Hours': [2,3,4,5,6,2,20,3,4,np.nan] # Outlier + missing
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:\n")
+print(df)
+
+# -----------------------------
+# Checking Missing Values
+# -----------------------------
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# -----------------------------
+# Dataset Information
+# -----------------------------
+print("\nDataset Info:\n")
+print(df.info())
+
+# -----------------------------
+# Statistical Summary
+# -----------------------------
+print("\nStatistical Summary:\n")
+print(df.describe())
+
+# -----------------------------
+# Handling Missing Values
+# -----------------------------
+
+# Fill numeric missing values with mean
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+df['Marks'].fillna(df['Marks'].mean(), inplace=True)
+df['Attendance'].fillna(df['Attendance'].mean(), inplace=True)
+df['Study_Hours'].fillna(df['Study_Hours'].mean(), inplace=True)
+
+# Fill categorical missing value with mode
+df['Gender'].fillna(df['Gender'].mode()[0], inplace=True)
+
+# -----------------------------
+# Handling Inconsistencies
+# -----------------------------
+
+# Replace invalid age values
+df.loc[df['Age'] < 0, 'Age'] = df['Age'].mean()
+df.loc[df['Age'] > 100, 'Age'] = df['Age'].mean()
+
+# -----------------------------
+# Detecting Outliers using IQR
+# -----------------------------
+def remove_outliers(column):
+    Q1 = df[column].quantile(0.25)
+    Q3 = df[column].quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_limit = Q1 - 1.5 * IQR
+    upper_limit = Q3 + 1.5 * IQR
+
+    df[column] = np.where(df[column] > upper_limit,
+                          df[column].median(),
+                          df[column])
+
+    df[column] = np.where(df[column] < lower_limit,
+                          df[column].median(),
+                          df[column])
+
+# Applying outlier treatment
+remove_outliers('Marks')
+remove_outliers('Attendance')
+remove_outliers('Study_Hours')
+
+# -----------------------------
+# Encoding Categorical Variable
+# -----------------------------
+df['Gender'] = df['Gender'].map({'M':0, 'F':1})
+
+# -----------------------------
+# Data Transformation
+# -----------------------------
+# Standardization of Marks
+
+scaler = StandardScaler()
+
+df['Marks_Standardized'] = scaler.fit_transform(df[['Marks']])
+
+# -----------------------------
+# Final Dataset
+# -----------------------------
+print("\nCleaned Dataset:\n")
+print(df)
+
+# -----------------------------
+# Visualization
+# -----------------------------
+plt.figure(figsize=(6,4))
+sns.boxplot(df['Marks'])
+plt.title("Boxplot of Marks")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.histplot(df['Marks_Standardized'], kde=True)
+plt.title("Standardized Marks Distribution")
+plt.show()
+🎯 AIM OF THIS PRACTICAL
+To perform:
+
+missing value handling
+
+inconsistency detection
+
+outlier detection
+
+outlier treatment
+
+data transformation
+
+encoding
+
+visualization
+
+on academic performance dataset.
+
+🔥 WHAT IS DIFFERENT IN DATA WRANGLING II?
+Data Wrangling I	Data Wrangling II
+Basic preprocessing	Advanced preprocessing
+Missing values	Missing + Outliers
+Normalization	Transformation
+Encoding	Statistical treatment
+This practical is basically “Data Cleaning Boss Fight” 👾
+
+🔹 STEP-BY-STEP EXPLANATION
+1️⃣ Creating Dataset
+df = pd.DataFrame(data)
+Creates table-like structure.
+
+🔹 Problems intentionally added
+Problem	Example
+Missing value	np.nan
+Invalid age	-3
+Unrealistic age	120
+Outlier marks	500
+Outlier attendance	300
+Missing gender	None
+Examiner may ask:
+“Why intentionally add errors?”
+
+Answer:
+To demonstrate preprocessing and cleaning techniques.
+
+2️⃣ Missing Value Detection
+df.isnull().sum()
+Checks total null values column-wise.
+
+Viva
+Q) What are missing values?
+Values absent from dataset.
+
+Examples:
+
+NaN
+
+NULL
+
+None
+
+3️⃣ Dataset Info
+df.info()
+Shows:
+
+column names
+
+data types
+
+non-null counts
+
+Viva
+Q) Why info() used?
+To understand dataset structure and datatypes.
+
+4️⃣ Statistical Summary
+df.describe()
+Provides:
+
+mean
+
+median
+
+min
+
+max
+
+standard deviation
+
+Viva
+Q) What is standard deviation?
+Measure of data spread from mean.
+
+5️⃣ Handling Missing Values
+fillna()
+Used to replace null values.
+
+Numeric columns
+mean()
+Reason:
+Mean gives balanced estimate.
+
+Categorical column
+mode()
+Reason:
+Text values cannot use average.
+
+Viva Questions
+Q) Difference between mean and mode?
+Mean	Mode
+Average	Most frequent value
+6️⃣ Handling Inconsistencies
+df.loc[df['Age'] < 0]
+Detects invalid ages.
+
+Viva
+Q) What is data inconsistency?
+Incorrect or unrealistic data values.
+
+Examples:
+
+Negative age
+
+500 marks out of 100
+
+7️⃣ OUTLIER DETECTION
+MOST IMPORTANT PART ⚠️
+
+Using IQR Method.
+
+🔹 What is IQR?
+Inter Quartile Range.
+
+Formula:
+
+I
+Q
+R
+=
+Q
+3
+−
+Q
+1
+IQR=Q3−Q1
+
+Where:
+
+Q1 = 25th percentile
+
+Q3 = 75th percentile
+
+Outlier Formula
+L
+o
+w
+e
+r
+ 
+L
+i
+m
+i
+t
+=
+Q
+1
+−
+1.5
+(
+I
+Q
+R
+)
+Lower Limit=Q1−1.5(IQR)
+
+U
+p
+p
+e
+r
+ 
+L
+i
+m
+i
+t
+=
+Q
+3
++
+1.5
+(
+I
+Q
+R
+)
+Upper Limit=Q3+1.5(IQR)
+
+Viva Questions
+Q) What is an outlier?
+Extreme value significantly different from normal observations.
+
+Q) Why remove outliers?
+Because they distort analysis and reduce ML accuracy.
+
+Q) Why IQR method preferred?
+Works well even when data is not normally distributed.
+
+8️⃣ np.where()
+np.where(condition, true, false)
+Used for conditional replacement.
+
+Viva
+Q) What does np.where() do?
+Performs conditional operations similar to if-else.
+
+9️⃣ Encoding
+map({'M':0,'F':1})
+Converts categorical to numerical.
+
+Viva
+Q) Why encoding necessary?
+Machine learning algorithms understand numbers, not text.
+
+🔟 DATA TRANSFORMATION
+VERY IMPORTANT THEORY QUESTION ⭐
+
+StandardScaler()
+Used to standardize marks.
+
+Formula
+z
+=
+x
+−
+μ
+σ
+z= 
+σ
+x−μ
+​
+ 
+x
+x
+1.2
+
+μ
+μ
+0.0
+
+σ
+σ
+1.0
+
+z
+=
+x
+−
+μ
+σ
+≈
+1.2
+z= 
+σ
+x−μ
+​
+ ≈1.2
+Φ
+(
+z
+)
+≈
+88.5
+%
+Φ(z)≈88.5%
+Standard score controls adjust x, mu, and sigma, then recompute z and the percentile.
+WHY TRANSFORMATION?
+Assignment specifically asks reason.
+
+Use this answer in viva:
+
+“Transformation changes the scale of data and improves understanding and model performance. Standardization converts data into common scale with mean 0 and standard deviation 1.”
+
+🔥 examiner-approved answer.
+
+1️⃣1️⃣ Visualization
+Boxplot
+sns.boxplot()
+Used to detect outliers visually.
+
+Histogram
+sns.histplot()
+Shows distribution of data.
+
+Viva
+Q) Why boxplot used?
+To visually identify outliers.
+
+Q) Why histogram used?
+To understand frequency distribution.
+
+🔥 MOST IMPORTANT DEFINITIONS
+Data Wrangling
+Cleaning and transforming raw data into useful format.
+
+Outlier
+Extreme observation far away from other values.
+
+Transformation
+Changing scale or distribution of data.
+
+Standardization
+Scaling data with mean 0 and standard deviation 1.
+
+Skewness
+Asymmetry in data distribution.
+
+🔥 EXAMINER TRAP QUESTIONS
+Q) Difference between normalization and standardization?
+Normalization	Standardization
+Range 0 to 1	Mean 0 SD 1
+Uses min-max	Uses z-score
+Sensitive to outliers	Handles outliers better
+Q) Why preprocessing important before ML?
+Because real-world data contains noise, missing values, inconsistencies, and outliers which reduce model performance.
+
+🔥 MOST IMPORTANT 2-MARK ANSWERS
+What is preprocessing?
+Process of cleaning and preparing raw data before analysis.
+
+What is feature scaling?
+Technique to bring variables into common range.
+
+Why remove outliers?
+To improve statistical accuracy and ML performance.
+
+🔥 SIMPLE MEMORY STORY 🧠
+Imagine class teacher checking report cards 📘
+
+Missing marks → fill them
+
+Invalid age → correct it
+
+Student with 500/100 marks → suspicious 🚨
+
+Convert boys/girls into numbers for computer
+
+Scale marks fairly
+
+That entire process = Data Wrangling.
+
+
+Title of the Assignment: Data Wrangling, II
+Create an “Academic performance” dataset of students and perform the following
+operations using Python.
+1. Scan all variables for missing values and inconsistencies. If there are missing
+values and/or inconsistencies, use any of the suitable techniques to deal with
+them.
+2. Scan all numeric variables for outliers. If there are outliers, use any of the suitable
+techniques to deal with them.
+3. Apply data transformations on at least one of the variables. The purpose of this
+transformation should be one of the following reasons: to change the scale for
+better understanding of the variable, to convert a non-linear relation into a linear
+one, or to decrease the skewness and convert the distribution into a normal
+distribution.
+Reason and document your approach properly.
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# --- Part A: Employee Salary ---
+df = pd.read_csv("Social_Network_Ads.csv")
+print(df.describe())
+print("Mean:",   df['EstimatedSalary'].mean())
+print("Median:", df['EstimatedSalary'].median())
+print("Mode:",   df['EstimatedSalary'].mode()[0])
+print("Std:",    df['EstimatedSalary'].std())
+print("Var:",    df['EstimatedSalary'].var())
+
+print("\n\n")
+# Grouped stats by Gender
+print(df.groupby('Gender')['EstimatedSalary'].agg(['mean','median','std','min','max']))
+
+print("\n\n")
+# Bar plot
+sns.barplot(x='Gender', y='EstimatedSalary', data=df)
+plt.title("Salary by Gender")
+plt.show()
+
+print("\n\n")
+# --- Part B: Iris Dataset ---
+iris = sns.load_dataset('iris')
+print(iris.groupby('species').describe())
+
+print("\n\n")
+# Barplot - compares values across distinct categories (how much or how many for each group)
+# Histplot - distribution of continuous numerical data (how is the data spreadout)
+# Boxplot - statistical summary (for detection of outliers)
+sns.barplot(x='species', y='sepal_length', data=iris)
+plt.title("Sepal Length by Species")
+plt.show()
+
+print("\n\n")
+# box plot
+sns.boxplot(x='Gender', y='EstimatedSalary', data=df)
+plt.title("Salary by Gender")
+plt.show()
+
+again same
+
+This code is slightly different from previous wrangling practicals ⚙️📊
+Here the focus is more on:
+
+statistical analysis
+
+grouped statistics
+
+visualization
+
+understanding distributions
+
+comparing categories
+
+outlier visualization
+
+This practical becomes a combo of:
+📦 Data Wrangling + 📈 Data Visualization + 📊 Statistical Analysis
+
+Now let’s prepare you for viva like an examiner speedrun 🎯
+
+🔥 AIM OF THIS PRACTICAL
+To:
+
+analyze dataset statistically
+
+detect outliers
+
+compare grouped data
+
+visualize distributions
+
+understand measures of central tendency and dispersion
+
+using Python libraries.
+
+🔹 IMPORT LIBRARIES
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+Viva Questions
+Q) Why Pandas used?
+pandas is used for data manipulation and analysis.
+
+Q) Why Seaborn used?
+Seaborn is used for attractive statistical visualizations.
+
+Q) Why Matplotlib used?
+Matplotlib is used for creating plots and graphs.
+
+🔹 LOADING DATASET
+df = pd.read_csv("Social_Network_Ads.csv")
+Reads CSV file into DataFrame.
+
+Viva
+Q) What is CSV?
+CSV means Comma Separated Values. It stores tabular data.
+
+Q) What is DataFrame?
+2-dimensional table-like structure in Pandas.
+
+🔹 DESCRIBE FUNCTION
+df.describe()
+Generates statistical summary.
+
+It gives:
+Statistic	Meaning
+count	total values
+mean	average
+std	standard deviation
+min	smallest
+max	largest
+25%	Q1
+50%	median
+75%	Q3
+Viva
+Q) Why describe() used?
+To get quick statistical overview of numeric data.
+
+🔹 MEAN
+df['EstimatedSalary'].mean()
+Average salary.
+
+Formula:
+
+M
+e
+a
+n
+=
+∑
+x
+n
+Mean= 
+n
+∑x
+​
+ 
+
+Viva
+Q) What is mean?
+Arithmetic average of all observations.
+
+🔹 MEDIAN
+median()
+Middle value after sorting.
+
+Viva
+Q) Advantage of median?
+Not heavily affected by outliers.
+
+🔹 MODE
+mode()
+Most frequent value.
+
+Viva
+Q) When mode useful?
+Useful for categorical data.
+
+Example:
+Most common gender.
+
+🔹 STANDARD DEVIATION
+std()
+Measures spread of data.
+
+Formula:
+
+σ
+=
+∑
+(
+x
+−
+μ
+)
+2
+n
+σ= 
+n
+∑(x−μ) 
+2
+ 
+​
+ 
+​
+ 
+
+Viva
+Q) What does high standard deviation mean?
+Data is widely spread from mean.
+
+🔹 VARIANCE
+var()
+Square of standard deviation.
+
+Formula:
+
+V
+a
+r
+i
+a
+n
+c
+e
+=
+∑
+(
+x
+−
+μ
+)
+2
+n
+Variance= 
+n
+∑(x−μ) 
+2
+ 
+​
+ 
+
+Viva
+Q) Difference between variance and standard deviation?
+Variance	Standard Deviation
+Squared unit	Original unit
+Less interpretable	Easier to understand
+🔹 GROUPBY
+df.groupby('Gender')
+Groups data based on categories.
+
+AGGREGATION
+agg(['mean','median','std'])
+Performs multiple statistical operations together.
+
+Viva
+Q) Why groupby used?
+To analyze data category-wise.
+
+Example:
+Salary comparison between male and female.
+
+🔹 BARPLOT
+sns.barplot()
+Compares categorical values.
+
+Viva
+Q) Why barplot used?
+To compare values across categories.
+
+Example:
+Average salary by gender.
+
+🔹 IRIS DATASET
+iris = sns.load_dataset('iris')
+Loads built-in Iris flower dataset.
+
+About Iris Dataset 🌸
+Contains:
+
+sepal length
+
+sepal width
+
+petal length
+
+petal width
+
+species
+
+Used for classification problems.
+
+Viva
+Q) Why Iris dataset famous?
+Widely used beginner dataset for machine learning and classification.
+
+🔹 GROUPING IRIS DATA
+iris.groupby('species').describe()
+Analyzes flower measurements species-wise.
+
+Viva
+Q) What is species?
+Category/type of flower.
+
+🔹 BARPLOT EXPLANATION
+sns.barplot(x='species', y='sepal_length')
+Compares average sepal length among flower species.
+
+🔹 HISTPLOT THEORY
+Your comments mention histplot:
+
+# Histplot - distribution of continuous data
+Viva
+Q) What is histogram?
+Graph showing frequency distribution of numerical data.
+
+🔹 BOXPLOT
+sns.boxplot()
+Used for:
+
+statistical summary
+
+outlier detection
+
+VERY IMPORTANT THEORY ⚠️
+Boxplot contains:
+
+minimum
+
+Q1
+
+median
+
+Q3
+
+maximum
+
+outliers
+
+Viva
+Q) Why boxplot important?
+It visually detects outliers and spread of data.
+
+🔹 OUTLIERS
+Example:
+Very high salary compared to others.
+
+Viva
+Q) What is an outlier?
+Extreme observation significantly different from rest of data.
+
+🔹 TRANSFORMATION CONCEPT
+Assignment asks transformation reason.
+
+In THIS practical:
+Grouped analysis + visualization help understand scale and distribution.
+
+If examiner asks:
+“Where is transformation?”
+
+Say:
+
+“Statistical aggregation and visualization help analyze data distribution and identify skewness or variability. In previous practicals, normalization and standardization were used for scale transformation.”
+
+🔥 Safe professional answer.
+
+🔥 IMPORTANT DEFINITIONS
+Mean
+Average value.
+
+Median
+Middle value after sorting.
+
+Mode
+Most frequent value.
+
+Standard Deviation
+Measure of data spread.
+
+Variance
+Square of standard deviation.
+
+Outlier
+Extreme abnormal value.
+
+GroupBy
+Grouping records based on common categories.
+
+🔥 MOST IMPORTANT DIFFERENCES
+Graph	Purpose
+Barplot	Compare categories
+Histplot	Distribution
+Boxplot	Outliers/statistics
+🔥 EXAMINER TRAP QUESTIONS
+Q) Why median better than mean for skewed data?
+Because median is less affected by extreme values/outliers.
+
+Q) Which graph best for outlier detection?
+Boxplot.
+
+Q) Which graph shows frequency distribution?
+Histogram.
+
+Q) Why visualization important in data science?
+Because graphs help understand trends, patterns, and anomalies easily.
+
+🔥 ONE-LINE MEMORY TRICKS 🧠
+📊 Barplot → Compare groups
+📦 Boxplot → Find outliers
+📈 Histogram → See distribution
+
+🔥 SHORT VIVA ANSWERS
+What is data visualization?
+Graphical representation of data for easy understanding.
+
+Why use groupby()?
+To perform analysis on grouped categories.
+
+Why use describe()?
+To get statistical summary quickly.
+
+What is skewness?
+Uneven distribution of data.
+
+🔥 FINAL EXAMINER KILLER ANSWER ⚔️
+Q) Why statistical analysis important in DSBDA?
+Because it helps summarize data, detect anomalies, understand distributions, and support better decision-making before applying machine learning models.
+
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+# Load dataset
+df = pd.read_csv("HousingData.csv")
+
+# Missing values
+print(df.isnull().sum())
+
+# Fill missing values
+df.fillna(df.median(numeric_only=True), inplace=True)
+
+# Remove outliers using IQR
+Q1 = df["RM"].quantile(0.25)
+Q3 = df["RM"].quantile(0.75)
+
+IQR = Q3 - Q1
+
+df = df[
+    (df["RM"] >= Q1 - 1.5*IQR) &
+    (df["RM"] <= Q3 + 1.5*IQR)
+]
+
+# Heatmap
+sns.heatmap(df.corr(), annot=True)
+plt.show()
+
+# Input and Output
+X = df[['RM', 'LSTAT', 'PTRATIO']]
+y = df['MEDV']
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+# Results
+print("MAE:", mean_absolute_error(y_test, y_pred))
+print("Model Score:", model.score(X_test, y_test))
+
+# Plot
+plt.scatter(y_test, y_pred)
+plt.xlabel("Actual")
+plt.ylabel("Predicted")
+plt.title("Actual vs Predicted")
+plt.show()
+
+Title of the Assignment: Create a Linear Regression Model using Python/R to predict
+home prices using Boston Housing Dataset (https://www.kaggle.com/c/boston-housing).
+The Boston Housing dataset contains information about various houses in Boston through
+different parameters. There are 506 samples and 14 feature variables in this dataset.
+The objective is to predict the value of prices of the house using the given features.
+
+Now we enter the ML kingdom 👑🏠📈
+This is one of the MOST IMPORTANT DSBDA practicals because it combines:
+
+preprocessing
+
+correlation
+
+train-test split
+
+machine learning
+
+prediction
+
+evaluation metrics
+
+visualization
+
+AND examiners absolutely love asking:
+“Explain Linear Regression mathematically.” 🎯
+
+So now I’ll prep you from:
+
+basic understanding
+
+code explanation
+
+viva answers
+
+ML concepts
+
+trap questions
+
+graph explanation
+
+🔥 AIM OF THIS PRACTICAL
+To build a Linear Regression model for predicting house prices using the Boston Housing Dataset.
+
+🔹 WHAT IS BOSTON HOUSING DATASET?
+Dataset containing:
+
+house details
+
+area information
+
+crime rate
+
+number of rooms
+
+tax rate
+
+student-teacher ratio
+
+etc.
+
+Target variable:
+
+MEDV
+Which means:
+Median value of homes.
+
+🔥 IMPORTANT FEATURES USED
+Feature	Meaning
+RM	Average rooms per dwelling
+LSTAT	% lower status population
+PTRATIO	Student-teacher ratio
+MEDV	House price
+🔹 IMPORT LIBRARIES
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+Used for:
+
+data analysis
+
+visualization
+
+from sklearn.model_selection import train_test_split
+Used to split dataset.
+
+from sklearn.linear_model import LinearRegression
+Imports Linear Regression model.
+
+from sklearn.metrics import mean_absolute_error
+Used for error calculation.
+
+Viva
+Q) Why Scikit-learn used?
+scikit-learn provides ML algorithms and tools.
+
+🔹 LOADING DATASET
+df = pd.read_csv("HousingData.csv")
+Loads CSV dataset into DataFrame.
+
+🔹 MISSING VALUES
+df.isnull().sum()
+Checks missing values.
+
+Viva
+Q) Why handle missing values?
+ML models cannot properly work with incomplete data.
+
+🔹 FILLING NULL VALUES
+df.fillna(df.median(numeric_only=True), inplace=True)
+Replaces null values with median.
+
+IMPORTANT THEORY ⚠️
+Why MEDIAN instead of mean?
+
+Because housing data may contain outliers.
+
+Median is less affected by extreme values.
+
+Viva
+Q) Why median preferred over mean?
+Median is robust to outliers.
+
+🔹 OUTLIER REMOVAL USING IQR
+Q1 = df["RM"].quantile(0.25)
+Q3 = df["RM"].quantile(0.75)
+Finds quartiles.
+
+IQR Formula
+I
+Q
+R
+=
+Q
+3
+−
+Q
+1
+IQR=Q3−Q1
+
+Filtering outliers
+df = df[
+    (df["RM"] >= Q1 - 1.5*IQR) &
+    (df["RM"] <= Q3 + 1.5*IQR)
+]
+Keeps only normal room values.
+
+Viva
+Q) What is outlier?
+Extreme value significantly different from other observations.
+
+Q) Why remove outliers?
+Outliers reduce model accuracy and distort predictions.
+
+🔹 HEATMAP
+sns.heatmap(df.corr(), annot=True)
+Displays correlation matrix visually.
+
+🔥 CORRELATION
+Measures relationship between variables.
+
+Range:
+-1 to +1
+
+Value	Meaning
++1	Strong positive
+-1	Strong negative
+0	No relation
+Viva
+Q) What is positive correlation?
+When one variable increases, the other also increases.
+
+Example:
+More rooms → higher price.
+
+Q) Why heatmap used?
+To visualize feature relationships.
+
+🔹 INPUT AND OUTPUT VARIABLES
+X = df[['RM', 'LSTAT', 'PTRATIO']]
+Independent variables/features.
+
+y = df['MEDV']
+Dependent/target variable.
+
+Viva
+Q) Difference between dependent and independent variable?
+Independent	Dependent
+Input	Output
+Features	Target
+🔹 TRAIN TEST SPLIT
+train_test_split()
+Splits data into:
+
+training data
+
+testing data
+
+Why?
+Training	Testing
+Learn patterns	Evaluate model
+test_size=0.2
+Means:
+
+80% training
+
+20% testing
+
+random_state=42
+Ensures same random split every time.
+
+Viva
+Q) Why split dataset?
+To evaluate model on unseen data.
+
+Q) Why random_state used?
+For reproducible results.
+
+🔹 LINEAR REGRESSION
+model = LinearRegression()
+Creates model.
+
+TRAINING MODEL
+model.fit(X_train, y_train)
+Learns relationship between inputs and outputs.
+
+🔥 CORE THEORY OF LINEAR REGRESSION
+Linear Regression predicts using straight-line equation:
+
+y
+=
+m
+x
++
+c
+y=mx+c
+m
+m
+1.0
+
+b
+b
+5.0
+
+Slope and intercept sliders update the line on the graph.
+-10
+-8
+-6
+-4
+-2
+2
+4
+6
+8
+10
+-10
+-5
+5
+10
+y-intercept
+x-intercept
+OR multiple variables:
+
+y
+=
+b
+0
++
+b
+1
+x
+1
++
+b
+2
+x
+2
++
+.
+.
+.
++
+b
+n
+x
+n
+y=b 
+0
+​
+ +b 
+1
+​
+ x 
+1
+​
+ +b 
+2
+​
+ x 
+2
+​
+ +...+b 
+n
+​
+ x 
+n
+​
+ 
+
+Where:
+
+y = predicted output
+
+x = features
+
+b = coefficients
+
+Viva
+Q) What is Linear Regression?
+Supervised ML algorithm used to predict continuous numerical values.
+
+Q) Why called linear?
+Because relationship between variables is represented using straight line.
+
+🔹 PREDICTION
+y_pred = model.predict(X_test)
+Predicts house prices.
+
+🔹 MEAN ABSOLUTE ERROR (MAE)
+mean_absolute_error()
+Measures average prediction error.
+
+Formula:
+
+M
+A
+E
+=
+1
+n
+∑
+∣
+y
+i
+−
+y
+^
+i
+∣
+MAE= 
+n
+1
+​
+ ∑∣y 
+i
+​
+ − 
+y
+^
+​
+  
+i
+​
+ ∣
+
+Viva
+Q) What is MAE?
+Average absolute difference between actual and predicted values.
+
+Q) Lower MAE means?
+Better model accuracy.
+
+🔹 MODEL SCORE
+model.score()
+Returns R² Score.
+
+R² SCORE
+Measures how well model explains data.
+
+Range:
+0 to 1
+
+Score	Meaning
+1	Perfect prediction
+0	Poor prediction
+Viva
+Q) What is R² score?
+Measures goodness of fit of model.
+
+🔹 SCATTER PLOT
+plt.scatter(y_test, y_pred)
+Compares:
+
+actual values
+
+predicted values
+
+Viva
+Q) Ideal regression graph?
+Points close to straight diagonal line.
+
+🔥 IMPORTANT DEFINITIONS
+Linear Regression
+Algorithm used to predict continuous numerical values.
+
+Supervised Learning
+ML where model learns using labeled data.
+
+Feature
+Input variable.
+
+Target Variable
+Output variable to predict.
+
+Correlation
+Relationship between variables.
+
+MAE
+Average prediction error.
+
+🔥 MOST IMPORTANT EXAM QUESTIONS
+Q) Why Linear Regression used here?
+Because house price is continuous numerical data.
+
+Q) Difference between classification and regression?
+Classification	Regression
+Predict categories	Predict numbers
+Yes/No	Price/Age
+Q) What happens if outliers not removed?
+Model predictions become inaccurate.
+
+Q) Why heatmap important before ML?
+Helps select important correlated features.
+
+🔥 FLOW OF ENTIRE PRACTICAL
+Load Data
+   ↓
+Handle Missing Values
+   ↓
+Remove Outliers
+   ↓
+Analyze Correlation
+   ↓
+Split Dataset
+   ↓
+Train Model
+   ↓
+Predict Values
+   ↓
+Evaluate Accuracy
+   ↓
+Visualize Results
+This flow itself is viva gold 🏆
+
+🔥 ONE-LINE MEMORY TRICKS 🧠
+🏠 Regression = Predict numbers
+📦 Train set = Learn
+🧪 Test set = Exam
+📉 MAE low = Good model
+🔥 Heatmap = Relationship detector
+
+🔥 FINAL EXAMINER-KILLER ANSWER
+Q) Why preprocessing important before Linear Regression?
+Because missing values, outliers, and inconsistent data negatively affect the regression line and reduce prediction accuracy. Preprocessing improves model reliability and performance.
+
+
+Title of the Assignment:
+1. Extract Sample document and apply following document preprocessing methods:
+Tokenization, POS Tagging, stop words removal, Stemming and Lemmatization.
+2. Create representation of document by calculating Term Frequency and Inverse Document
+Frequency.
+
+Welcome to the NLP dungeon 🧠📜
+This practical is from Natural Language Processing (NLP), where computers learn to understand human language.
+
+This assignment mainly covers:
+
+text preprocessing
+
+NLP pipeline
+
+tokenization
+
+POS tagging
+
+stopword removal
+
+stemming
+
+lemmatization
+
+TF
+
+IDF
+
+TF-IDF
+
+This is a VERY favorite viva topic because examiners can ask both theory + output-based questions 🎯
+
+✅ COMPLETE CODE
+import nltk
+import pandas as pd
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Download required resources
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
+
+# -----------------------------
+# Sample Document
+# -----------------------------
+text = """
+Data Science is an interdisciplinary field that uses scientific methods,
+processes, algorithms and systems to extract knowledge and insights from data.
+Machine Learning is an important part of Data Science.
+"""
+
+print("Original Text:\n")
+print(text)
+
+# -----------------------------
+# Tokenization
+# -----------------------------
+tokens = word_tokenize(text)
+
+print("\nTokenized Words:\n")
+print(tokens)
+
+# -----------------------------
+# POS Tagging
+# -----------------------------
+pos = pos_tag(tokens)
+
+print("\nPOS Tagging:\n")
+print(pos)
+
+# -----------------------------
+# Stopwords Removal
+# -----------------------------
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [
+    word for word in tokens
+    if word.lower() not in stop_words
+]
+
+print("\nAfter Stopword Removal:\n")
+print(filtered_words)
+
+# -----------------------------
+# Stemming
+# -----------------------------
+ps = PorterStemmer()
+
+stemmed_words = [ps.stem(word) for word in filtered_words]
+
+print("\nStemmed Words:\n")
+print(stemmed_words)
+
+# -----------------------------
+# Lemmatization
+# -----------------------------
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = [
+    lemmatizer.lemmatize(word)
+    for word in filtered_words
+]
+
+print("\nLemmatized Words:\n")
+print(lemmatized_words)
+
+# -----------------------------
+# TF-IDF Representation
+# -----------------------------
+documents = [
+    "Data Science uses data",
+    "Machine Learning uses algorithms",
+    "Data Science and Machine Learning are related"
+]
+
+vectorizer = TfidfVectorizer()
+
+tfidf_matrix = vectorizer.fit_transform(documents)
+
+# Convert into DataFrame
+tfidf_df = pd.DataFrame(
+    tfidf_matrix.toarray(),
+    columns=vectorizer.get_feature_names_out()
+)
+
+print("\nTF-IDF Matrix:\n")
+print(tfidf_df)
+🔥 AIM OF THIS PRACTICAL
+To preprocess text documents using NLP techniques and generate TF-IDF representation.
+
+🔹 WHAT IS NLP?
+NLP = Natural Language Processing.
+
+Branch of AI that enables computers to understand human language.
+
+Examples:
+
+chatbots
+
+Google Translate
+
+Siri
+
+ChatGPT
+
+spam filtering
+
+Viva
+Q) What is NLP?
+Natural Language Processing is a field of AI that helps computers understand and process human language.
+
+🔹 SAMPLE DOCUMENT
+text = """ ... """
+Input text/document.
+
+🔹 TOKENIZATION
+tokens = word_tokenize(text)
+Breaks text into smaller units called tokens.
+
+Example:
+
+"Data Science is fun"
+↓
+["Data", "Science", "is", "fun"]
+Viva
+Q) What is tokenization?
+Process of breaking text into words or sentences.
+
+Q) What are tokens?
+Small individual text units.
+
+🔹 POS TAGGING
+pos_tag(tokens)
+Assigns grammatical tags.
+
+Example:
+
+Word	POS
+Data	Noun
+is	Verb
+important	Adjective
+Common POS Tags
+Tag	Meaning
+NN	Noun
+VB	Verb
+JJ	Adjective
+RB	Adverb
+Viva
+Q) What is POS tagging?
+Process of assigning grammatical category to words.
+
+Q) Why POS tagging important?
+Helps understand sentence structure and meaning.
+
+🔹 STOPWORDS REMOVAL
+stopwords.words('english')
+Removes common unnecessary words.
+
+Examples:
+
+is
+
+the
+
+and
+
+are
+
+WHY REMOVE THEM?
+Because they add little meaning.
+
+Viva
+Q) What are stopwords?
+Frequently occurring words that do not contribute much meaning.
+
+Q) Why remove stopwords?
+To reduce noise and improve text processing efficiency.
+
+🔹 STEMMING
+PorterStemmer()
+Cuts words to root form.
+
+Example:
+
+Original	Stemmed
+playing	play
+studies	studi
+connected	connect
+IMPORTANT ⚠️
+Stemmed words may not be real dictionary words.
+
+Example:
+“studies” → “studi”
+
+Viva
+Q) What is stemming?
+Process of reducing words to root/base form.
+
+🔹 LEMMATIZATION
+WordNetLemmatizer()
+Converts words into meaningful dictionary root words.
+
+Example:
+
+Original	Lemmatized
+studies	study
+running	run
+better	good
+🔥 DIFFERENCE BETWEEN STEMMING & LEMMATIZATION
+Stemming	Lemmatization
+Fast	Slower
+Cuts words	Uses dictionary
+May create invalid words	Produces meaningful words
+Viva
+Q) Which is more accurate?
+Lemmatization.
+
+🔹 TF-IDF
+MOST IMPORTANT TOPIC 🚨
+
+WHAT IS TF-IDF?
+Technique to measure importance of words in documents.
+
+TF-IDF =
+
+TF → local importance
+
+IDF → global rarity
+
+🔹 TERM FREQUENCY (TF)
+Measures how frequently a word appears.
+
+Formula:
+
+T
+F
+=
+Number of times term appears
+Total terms in document
+TF= 
+Total terms in document
+Number of times term appears
+​
+ 
+
+🔹 INVERSE DOCUMENT FREQUENCY (IDF)
+Measures how unique/rare word is.
+
+Formula:
+
+I
+D
+F
+=
+log
+⁡
+(
+Total documents
+Documents containing term
+)
+IDF=log( 
+Documents containing term
+Total documents
+​
+ )
+
+🔹 TF-IDF Formula
+T
+F
+-
+I
+D
+F
+=
+T
+F
+×
+I
+D
+F
+TF-IDF=TF×IDF
+
+WHY TF-IDF IMPORTANT?
+Words appearing frequently in one document but rarely elsewhere get higher importance.
+
+Example:
+“data” may be important in Data Science document.
+
+🔹 TF-IDF VECTORIZER
+TfidfVectorizer()
+Automatically calculates TF-IDF values.
+
+OUTPUT
+Creates matrix where:
+
+rows = documents
+
+columns = words
+
+values = TF-IDF scores
+
+Viva
+Q) What is vectorization?
+Converting text into numerical representation.
+
+Q) Why TF-IDF better than simple word count?
+Because it reduces importance of common words.
+
+🔥 IMPORTANT DEFINITIONS
+Tokenization
+Breaking text into smaller units.
+
+POS Tagging
+Assigning grammatical labels to words.
+
+Stopwords
+Common low-importance words.
+
+Stemming
+Reducing words to root form.
+
+Lemmatization
+Converting words into meaningful base form.
+
+TF
+Frequency of term in document.
+
+IDF
+Rarity of term across documents.
+
+TF-IDF
+Importance score of a term.
+
+🔥 MOST IMPORTANT EXAM QUESTIONS
+Q) Difference between stemming and lemmatization?
+Stemming	Lemmatization
+Simple cutting	Dictionary-based
+Faster	More accurate
+Q) Why preprocessing required in NLP?
+To clean and standardize text before machine learning.
+
+Q) Why convert text to numbers?
+ML algorithms work only on numerical data.
+
+Q) What is corpus?
+Collection of documents/texts.
+
+🔥 FLOW OF ENTIRE PRACTICAL
+Input Text
+   ↓
+Tokenization
+   ↓
+POS Tagging
+   ↓
+Stopword Removal
+   ↓
+Stemming
+   ↓
+Lemmatization
+   ↓
+TF-IDF Vectorization
+   ↓
+Numerical Representation
+🔥 ONE-LINE MEMORY TRICKS 🧠
+✂️ Tokenization = split text
+🧹 Stopwords = remove garbage words
+🌱 Stemming = cut words
+📖 Lemmatization = meaningful roots
+📊 TF-IDF = word importance calculator
+
+🔥 FINAL EXAMINER-KILLER ANSWER
+Q) Why is TF-IDF important in NLP?
+Because it converts textual data into numerical form while identifying important and unique words, which improves text analysis and machine learning performance.
+
+
+Title of the Assignment: Data Visualization I
+1. Use the inbuilt dataset 'titanic'. The dataset contains 891 rows and contains information about
+the passengers who boarded the unfortunate Titanic ship. Use the Seaborn library to see if we
+can find any patterns in the data.
+2. Write a code to check how the price of the ticket (column name: 'fare') for each passenger is
+distributed by plotting a histogram.
+
+✅ COMPLETE CODE
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# -----------------------------
+# Load Titanic Dataset
+# -----------------------------
+titanic = sns.load_dataset('titanic')
+
+# -----------------------------
+# Display First 5 Rows
+# -----------------------------
+print("First 5 Rows:\n")
+print(titanic.head())
+
+# -----------------------------
+# Dataset Information
+# -----------------------------
+print("\nDataset Info:\n")
+print(titanic.info())
+
+# -----------------------------
+# Statistical Summary
+# -----------------------------
+print("\nStatistical Summary:\n")
+print(titanic.describe())
+
+# -----------------------------
+# Check Missing Values
+# -----------------------------
+print("\nMissing Values:\n")
+print(titanic.isnull().sum())
+
+# -----------------------------
+# Countplot - Survival Count
+# -----------------------------
+sns.countplot(x='survived', data=titanic)
+
+plt.title("Survival Count")
+plt.show()
+
+# -----------------------------
+# Countplot - Gender vs Survival
+# -----------------------------
+sns.countplot(x='sex', hue='survived', data=titanic)
+
+plt.title("Gender vs Survival")
+plt.show()
+
+# -----------------------------
+# Countplot - Passenger Class
+# -----------------------------
+sns.countplot(x='pclass', hue='survived', data=titanic)
+
+plt.title("Passenger Class vs Survival")
+plt.show()
+
+# -----------------------------
+# Histogram of Fare
+# -----------------------------
+plt.hist(titanic['fare'], bins=30)
+
+plt.xlabel("Fare")
+plt.ylabel("Number of Passengers")
+plt.title("Distribution of Fare")
+
+plt.show()
+
+# -----------------------------
+# Boxplot for Fare
+# -----------------------------
+sns.boxplot(x='pclass', y='fare', data=titanic)
+
+plt.title("Fare by Passenger Class")
+plt.show()
+🔥 AIM OF THIS PRACTICAL
+To analyze Titanic dataset using data visualization techniques and identify patterns using Seaborn and Matplotlib.
+
+🔹 WHAT IS TITANIC DATASET?
+RMS Titanic dataset contains passenger information such as:
+
+age
+
+gender
+
+ticket fare
+
+passenger class
+
+survival status
+
+Used widely in:
+
+machine learning
+
+data analysis
+
+visualization
+
+IMPORTANT COLUMNS
+Column	Meaning
+survived	0 = No, 1 = Yes
+pclass	Passenger class
+sex	Gender
+age	Passenger age
+fare	Ticket price
+embarked	Boarding port
+🔹 LOAD DATASET
+titanic = sns.load_dataset('titanic')
+Loads built-in Titanic dataset from Seaborn.
+
+Viva
+Q) Why use built-in datasets?
+Easy for learning, testing, and visualization practice.
+
+🔹 head()
+titanic.head()
+Displays first 5 rows.
+
+Viva
+Q) Why head() used?
+To quickly inspect dataset contents.
+
+🔹 info()
+titanic.info()
+Displays:
+
+column names
+
+datatypes
+
+non-null values
+
+Viva
+Q) Why info() important?
+To understand dataset structure and missing values.
+
+🔹 describe()
+titanic.describe()
+Provides statistical summary.
+
+Includes:
+
+mean
+
+std
+
+min
+
+max
+
+quartiles
+
+Viva
+Q) What is statistical summary?
+Overview of numeric data characteristics.
+
+🔹 CHECK MISSING VALUES
+titanic.isnull().sum()
+Checks null values column-wise.
+
+Viva
+Q) Why check missing values?
+Missing data affects analysis and ML models.
+
+🔥 VISUALIZATION PART
+NOW the real visualization arena begins 📊⚔️
+
+🔹 COUNTPLOT
+sns.countplot()
+Shows frequency/count of categories.
+
+1️⃣ Survival Count
+sns.countplot(x='survived')
+Shows:
+
+how many survived
+
+how many died
+
+Viva
+Q) What does countplot show?
+Frequency/count of categorical values.
+
+🔹 Gender vs Survival
+sns.countplot(x='sex', hue='survived')
+Compares:
+
+male survival
+
+female survival
+
+IMPORTANT OBSERVATION 🎯
+Usually:
+
+females survived more
+
+males died more
+
+Examiner LOVES asking observations.
+
+Viva
+Q) What is hue in Seaborn?
+Used for subgroup comparison using colors.
+
+🔹 Passenger Class vs Survival
+sns.countplot(x='pclass', hue='survived')
+Compares survival across passenger classes.
+
+IMPORTANT OBSERVATION 🎯
+Usually:
+
+1st class survival higher
+
+3rd class survival lower
+
+Because:
+
+better facilities/access
+
+Viva
+Q) What is pclass?
+Passenger class/category.
+
+🔹 HISTOGRAM
+MOST IMPORTANT FOR ASSIGNMENT 🚨
+
+plt.hist(titanic['fare'], bins=30)
+Shows fare distribution.
+
+WHAT HISTOGRAM DOES
+Displays:
+
+frequency distribution
+
+spread of continuous data
+
+Viva
+Q) What is histogram?
+Graph showing frequency distribution of numerical data.
+
+Q) Why bins used?
+Bins divide data into intervals/groups.
+
+IMPORTANT OBSERVATION 🎯
+Fare distribution is usually:
+
+right skewed
+
+many low fares
+
+few very high fares
+
+🔹 SKEWNESS
+When data is unevenly distributed.
+
+Viva
+Q) What is right skewed distribution?
+Most values on left with long tail on right.
+
+🔹 BOXPLOT
+sns.boxplot(x='pclass', y='fare')
+Shows:
+
+spread
+
+median
+
+quartiles
+
+outliers
+
+Viva
+Q) Why boxplot used?
+To detect outliers and statistical spread.
+
+🔹 OUTLIERS
+Very expensive fares compared to others.
+
+Viva
+Q) What is an outlier?
+Extreme value significantly different from other observations.
+
+🔥 IMPORTANT GRAPH DIFFERENCES
+Plot	Purpose
+Countplot	Count categories
+Histogram	Distribution
+Boxplot	Outliers/statistics
+🔥 IMPORTANT DEFINITIONS
+Data Visualization
+Graphical representation of data.
+
+Histogram
+Graph showing frequency distribution.
+
+Countplot
+Graph showing categorical counts.
+
+Boxplot
+Graph displaying spread and outliers.
+
+Fare
+Ticket price paid by passenger.
+
+Survival Rate
+Percentage/count of survived passengers.
+
+🔥 MOST IMPORTANT EXAM QUESTIONS
+Q) Why visualization important in data science?
+Because graphs help identify trends, patterns, distributions, and anomalies easily.
+
+Q) Why histogram used for fare?
+Because fare is continuous numerical data.
+
+Q) Which graph best for categorical data?
+Countplot/barplot.
+
+Q) Which graph best for outlier detection?
+Boxplot.
+
+🔥 COMMON OBSERVATIONS YOU CAN SAY
+Titanic Dataset Observations
+Females had higher survival rate.
+
+First-class passengers survived more.
+
+Fare distribution is skewed.
+
+Some fare values are outliers.
+
+🔥 These lines make examiner think:
+“Okay this student actually analyzed the data.”
+
+🔥 FLOW OF ENTIRE PRACTICAL
+Load Dataset
+    ↓
+Understand Dataset
+    ↓
+Check Missing Values
+    ↓
+Generate Statistical Summary
+    ↓
+Visualize Survival Patterns
+    ↓
+Plot Fare Distribution
+    ↓
+Detect Outliers
+🔥 ONE-LINE MEMORY TRICKS 🧠
+📊 Histogram = distribution
+📦 Boxplot = outliers
+👥 Countplot = category counts
+🎨 Hue = subgroup comparison
+
+🔥 FINAL EXAMINER-KILLER ANSWER
+Q) What insights can visualization provide in Titanic dataset?
+Visualization helps identify survival patterns based on gender, passenger class, and fare distribution, making hidden relationships and trends easier to understand.
+
+
+Title of the Assignment: Data Visualization II
+1. 1. Use the inbuilt dataset 'titanic' as used in the above problem. Plot a box plot for
+distribution of age with respect to each gender along with the information about whether
+they survived or not. (Column names : 'sex' and 'age')
+2. Write observations on the inference from the above statistics.
+
+✅ COMPLETE CODE
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# -----------------------------
+# Load Titanic Dataset
+# -----------------------------
+titanic = sns.load_dataset('titanic')
+
+# -----------------------------
+# Display First 5 Rows
+# -----------------------------
+print("First 5 Rows:\n")
+print(titanic.head())
+
+# -----------------------------
+# Check Missing Values
+# -----------------------------
+print("\nMissing Values:\n")
+print(titanic.isnull().sum())
+
+# -----------------------------
+# Dataset Information
+# -----------------------------
+print("\nDataset Info:\n")
+print(titanic.info())
+
+# -----------------------------
+# Statistical Summary
+# -----------------------------
+print("\nStatistical Summary:\n")
+print(titanic.describe())
+
+# -----------------------------
+# Boxplot of Age vs Gender
+# with Survival Information
+# -----------------------------
+plt.figure(figsize=(8,6))
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=titanic
+)
+
+plt.title("Age Distribution by Gender and Survival")
+plt.xlabel("Gender")
+plt.ylabel("Age")
+
+plt.show()
+🔥 AIM OF THIS PRACTICAL
+To visualize the distribution of passenger age with respect to gender and survival status using boxplots.
+
+🔹 WHAT IS TITANIC DATASET?
+RMS Titanic dataset contains passenger information like:
+
+gender
+
+age
+
+ticket fare
+
+passenger class
+
+survival status
+
+Used for:
+
+data analysis
+
+machine learning
+
+visualization
+
+🔹 IMPORTANT COLUMNS
+Column	Meaning
+sex	Gender
+age	Passenger age
+survived	0 = No, 1 = Yes
+🔹 LOAD DATASET
+titanic = sns.load_dataset('titanic')
+Loads built-in Titanic dataset from Seaborn.
+
+Viva
+Q) Why use built-in datasets?
+Easy for learning and visualization practice.
+
+🔹 head()
+titanic.head()
+Displays first 5 rows.
+
+Viva
+Q) Why head() used?
+To inspect dataset quickly.
+
+🔹 CHECK MISSING VALUES
+titanic.isnull().sum()
+Checks null values.
+
+IMPORTANT ⚠️
+Age column contains missing values in Titanic dataset.
+
+Viva
+Q) Why check missing values?
+Missing data affects analysis and visualization.
+
+🔹 info()
+titanic.info()
+Displays:
+
+datatypes
+
+non-null counts
+
+columns
+
+Viva
+Q) Why info() important?
+Helps understand dataset structure.
+
+🔹 describe()
+titanic.describe()
+Provides statistical summary:
+
+mean
+
+min
+
+max
+
+quartiles
+
+standard deviation
+
+Viva
+Q) What is statistical summary?
+Numerical overview of dataset.
+
+🔥 MAIN PART: BOXPLOT
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=titanic
+)
+This creates boxplot showing:
+
+age distribution
+
+gender comparison
+
+survival comparison
+
+ALL in one graph 🎯
+
+🔹 WHAT EACH PARAMETER MEANS
+Parameter	Meaning
+x='sex'	Gender on X-axis
+y='age'	Age on Y-axis
+hue='survived'	Survival grouping
+data=titanic	Dataset
+🔹 WHAT IS A BOXPLOT?
+Graph used to display:
+
+median
+
+quartiles
+
+spread
+
+outliers
+
+Viva
+Q) What is boxplot?
+A statistical graph used to visualize data distribution and detect outliers.
+
+🔥 COMPONENTS OF BOXPLOT
+Component	Meaning
+Middle line	Median
+Box	Interquartile Range
+Whiskers	Spread
+Dots	Outliers
+🔹 MEDIAN
+Middle value of dataset.
+
+🔹 IQR
+Formula:
+
+I
+Q
+R
+=
+Q
+3
+−
+Q
+1
+IQR=Q3−Q1
+
+Where:
+
+Q1 = 25th percentile
+
+Q3 = 75th percentile
+
+Viva
+Q) What is IQR?
+Difference between third quartile and first quartile.
+
+🔹 HUE PARAMETER
+hue='survived'
+Adds subgroup comparison using colors.
+
+Viva
+Q) What is hue in Seaborn?
+Used to separate categories using different colors.
+
+🔥 IMPORTANT OBSERVATIONS
+These are VERY important for viva/exam ⚠️
+
+✅ OBSERVATION 1
+Female passengers had higher survival rates compared to males.
+
+✅ OBSERVATION 2
+Many younger passengers survived.
+
+✅ OBSERVATION 3
+Male passengers show wider age spread.
+
+✅ OBSERVATION 4
+Some age values appear as outliers.
+
+✅ OBSERVATION 5
+Median age differs between survival groups.
+
+🔥 HOW TO SPEAK OBSERVATIONS IN VIVA
+Say this confidently:
+
+“From the boxplot, we observe that females had better survival rates than males. The age distribution also shows some outliers and variation among survival categories.”
+
+🔥 examiner happy noises unlocked.
+
+🔹 OUTLIERS
+Points outside whiskers.
+
+Example:
+Very old or very young passengers.
+
+Viva
+Q) What is an outlier?
+Extreme observation significantly different from other data points.
+
+🔹 WHY BOXPLOT USED HERE?
+Because it:
+
+compares distributions
+
+detects outliers
+
+shows spread
+
+compares multiple categories together
+
+Viva
+Q) Why boxplot better than histogram here?
+Because boxplot easily compares multiple categories and highlights outliers.
+
+🔥 IMPORTANT DEFINITIONS
+Data Visualization
+Graphical representation of data.
+
+Boxplot
+Statistical graph showing spread and outliers.
+
+Median
+Middle value after sorting.
+
+Quartiles
+Data divided into four equal parts.
+
+IQR
+Difference between Q3 and Q1.
+
+Outlier
+Extreme abnormal value.
+
+🔥 MOST IMPORTANT EXAM QUESTIONS
+Q) Why use boxplot in Titanic dataset?
+To compare age distribution across genders and survival categories while detecting outliers.
+
+Q) What does the box represent?
+Interquartile range.
+
+Q) What does the middle line represent?
+Median.
+
+Q) Which passengers survived more?
+Female passengers generally survived more.
+
+🔥 DIFFERENCE BETWEEN PLOTS
+Plot	Purpose
+Histogram	Distribution
+Countplot	Category counts
+Boxplot	Spread + Outliers
+🔥 FLOW OF ENTIRE PRACTICAL
+Load Dataset
+    ↓
+Inspect Dataset
+    ↓
+Check Missing Values
+    ↓
+Generate Statistical Summary
+    ↓
+Create Boxplot
+    ↓
+Analyze Distribution
+    ↓
+Interpret Observations
+🔥 ONE-LINE MEMORY TRICKS 🧠
+📦 Boxplot = spread + outliers
+🎨 Hue = subgroup colors
+📍 Middle line = median
+📏 Box = IQR
+
+🔥 FINAL EXAMINER-KILLER ANSWER
+Q) What insights does the boxplot provide?
+The boxplot helps compare age distributions across genders and survival groups while showing medians, spread, and outliers, making survival patterns easier to analyze visually.
+
+
+Aim: Download the Iris flower dataset or any other dataset into a DataFrame. (eg
+https://archive.ics.uci.edu/ml/datasets/Iris ) Use Python/R and Perform following –
+ How many features are there and what are their types (e.g., numeric, nominal)?
+ Compute and display summary statistics for each feature available in the dataset. (eg.
+minimum value, maximum value, mean, range, standard deviation, variance and
+percentiles
+ Data Visualization-Create a histogram for each feature in the dataset to illustrate the
+feature distributions. Plot each histogram.
+ Create a boxplot for each feature in the dataset. All of the boxplots should be combined
+into a single plot. Compare distributions and identify outliers.
+
+✅ COMPLETE CODE
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# -----------------------------
+# Load Iris Dataset
+# -----------------------------
+iris = sns.load_dataset('iris')
+
+# -----------------------------
+# Display First 5 Rows
+# -----------------------------
+print("First 5 Rows:\n")
+print(iris.head())
+
+# -----------------------------
+# Dataset Information
+# -----------------------------
+print("\nDataset Information:\n")
+print(iris.info())
+
+# -----------------------------
+# Number of Features
+# -----------------------------
+print("\nNumber of Features:", iris.shape[1])
+
+# -----------------------------
+# Feature Names
+# -----------------------------
+print("\nFeature Names:\n")
+print(iris.columns)
+
+# -----------------------------
+# Datatypes of Features
+# -----------------------------
+print("\nDatatypes:\n")
+print(iris.dtypes)
+
+# -----------------------------
+# Summary Statistics
+# -----------------------------
+print("\nSummary Statistics:\n")
+print(iris.describe())
+
+# -----------------------------
+# Additional Statistics
+# -----------------------------
+print("\nMinimum Values:\n")
+print(iris.min(numeric_only=True))
+
+print("\nMaximum Values:\n")
+print(iris.max(numeric_only=True))
+
+print("\nMean Values:\n")
+print(iris.mean(numeric_only=True))
+
+print("\nStandard Deviation:\n")
+print(iris.std(numeric_only=True))
+
+print("\nVariance:\n")
+print(iris.var(numeric_only=True))
+
+print("\nPercentiles:\n")
+print(iris.quantile([0.25, 0.5, 0.75], numeric_only=True))
+
+# -----------------------------
+# Histograms for Each Feature
+# -----------------------------
+iris.hist(figsize=(10,8))
+
+plt.suptitle("Histograms of Iris Features")
+
+plt.show()
+
+# -----------------------------
+# Combined Boxplot
+# -----------------------------
+plt.figure(figsize=(10,6))
+
+sns.boxplot(data=iris)
+
+plt.title("Boxplot of Iris Features")
+
+plt.show()
+🔥 AIM OF THIS PRACTICAL
+To analyze and visualize the Iris flower dataset using summary statistics, histograms, and boxplots.
+
+🔹 WHAT IS IRIS DATASET?
+Machine Learning beginners’ favorite dataset 🌸
+
+Contains flower measurements of 3 species:
+
+Setosa
+
+Versicolor
+
+Virginica
+
+🔹 FEATURES IN DATASET
+Feature	Meaning	Type
+sepal_length	Sepal length	Numeric
+sepal_width	Sepal width	Numeric
+petal_length	Petal length	Numeric
+petal_width	Petal width	Numeric
+species	Flower category	Nominal/Categorical
+🔥 IMPORTANT THEORY
+Numeric Feature
+Contains numbers.
+
+Example:
+5.1, 3.5
+
+Nominal Feature
+Categorical values with no order.
+
+Example:
+Setosa, Virginica
+
+Viva
+Q) How many features are present?
+5 features.
+
+Q) Which features are numeric?
+sepal_length
+
+sepal_width
+
+petal_length
+
+petal_width
+
+Q) Which feature is nominal?
+species
+
+🔹 LOAD DATASET
+iris = sns.load_dataset('iris')
+Loads built-in Iris dataset from Seaborn.
+
+Viva
+Q) Why Iris dataset popular?
+Simple, clean, and widely used for ML learning.
+
+🔹 head()
+iris.head()
+Displays first 5 rows.
+
+🔹 info()
+iris.info()
+Displays:
+
+columns
+
+datatypes
+
+non-null counts
+
+Viva
+Q) Why info() used?
+To understand dataset structure.
+
+🔹 shape
+iris.shape
+Returns:
+(rows, columns)
+
+Viva
+Q) What does shape return?
+Number of rows and columns.
+
+🔹 dtypes
+iris.dtypes
+Shows datatype of each feature.
+
+Viva
+Q) Why datatypes important?
+They help decide suitable analysis methods.
+
+🔥 SUMMARY STATISTICS
+iris.describe()
+Provides:
+
+mean
+
+std
+
+min
+
+max
+
+quartiles
+
+Viva
+Q) What is summary statistics?
+Numerical summary of dataset features.
+
+🔹 MINIMUM VALUE
+iris.min()
+Smallest value.
+
+🔹 MAXIMUM VALUE
+iris.max()
+Largest value.
+
+🔹 MEAN
+Average value.
+
+Formula:
+
+M
+e
+a
+n
+=
+∑
+x
+n
+Mean= 
+n
+∑x
+​
+ 
+
+🔹 RANGE
+Difference between max and min.
+
+Formula:
+
+R
+a
+n
+g
+e
+=
+M
+a
+x
+i
+m
+u
+m
+−
+M
+i
+n
+i
+m
+u
+m
+Range=Maximum−Minimum
+
+🔹 STANDARD DEVIATION
+Measures spread of data.
+
+Formula:
+
+σ
+=
+∑
+(
+x
+−
+μ
+)
+2
+n
+σ= 
+n
+∑(x−μ) 
+2
+ 
+​
+ 
+​
+ 
+
+Viva
+Q) What does high standard deviation mean?
+Data values are more spread out.
+
+🔹 VARIANCE
+Square of standard deviation.
+
+Formula:
+
+V
+a
+r
+i
+a
+n
+c
+e
+=
+∑
+(
+x
+−
+μ
+)
+2
+n
+Variance= 
+n
+∑(x−μ) 
+2
+ 
+​
+ 
+
+🔹 PERCENTILES
+iris.quantile()
+Shows:
+
+25%
+
+50%
+
+75%
+
+IMPORTANT ⚠️
+50% percentile = median
+
+Viva
+Q) What are percentiles?
+Values below which a percentage of observations fall.
+
+🔥 HISTOGRAMS
+iris.hist()
+Creates histogram for each feature.
+
+WHAT HISTOGRAM SHOWS
+frequency distribution
+
+spread of values
+
+skewness
+
+Viva
+Q) What is histogram?
+Graph showing frequency distribution of numerical data.
+
+IMPORTANT OBSERVATION 🎯
+Petal features often separate species clearly.
+
+🔹 SKEWNESS
+Uneven data distribution.
+
+Viva
+Q) What is skewness?
+Asymmetry in data distribution.
+
+🔥 BOXPLOT
+sns.boxplot(data=iris)
+Combines all feature boxplots into one graph.
+
+WHAT BOXPLOT SHOWS
+median
+
+quartiles
+
+spread
+
+outliers
+
+Viva
+Q) Why boxplot used?
+To compare distributions and detect outliers.
+
+🔥 OUTLIERS
+Values outside whiskers.
+
+Viva
+Q) What is an outlier?
+Extreme observation significantly different from normal values.
+
+🔥 IMPORTANT OBSERVATIONS
+Observation 1
+Petal length and width have larger variation.
+
+Observation 2
+Some features contain outliers.
+
+Observation 3
+Sepal width distribution is more compact.
+
+Observation 4
+Histograms show different distributions for different features.
+
+🔥 IMPORTANT DEFINITIONS
+Feature
+Individual measurable property/column.
+
+Numeric Data
+Data represented using numbers.
+
+Nominal Data
+Categorical data without order.
+
+Histogram
+Graph showing frequency distribution.
+
+Boxplot
+Graph showing spread and outliers.
+
+Standard Deviation
+Measure of data spread.
+
+Variance
+Square of standard deviation.
+
+Percentile
+Value below certain percentage of data.
+
+🔥 MOST IMPORTANT EXAM QUESTIONS
+Q) Difference between histogram and boxplot?
+Histogram	Boxplot
+Distribution	Outliers + spread
+Frequency-based	Quartile-based
+Q) Which graph best detects outliers?
+Boxplot.
+
+Q) Which graph best shows distribution?
+Histogram.
+
+Q) Why visualization important?
+Because graphs help understand patterns, distributions, and anomalies easily.
+
+🔥 FLOW OF ENTIRE PRACTICAL
+Load Dataset
+    ↓
+Inspect Dataset
+    ↓
+Check Features & Datatypes
+    ↓
+Compute Statistics
+    ↓
+Plot Histograms
+    ↓
+Plot Boxplots
+    ↓
+Analyze Distribution & Outliers
+🔥 ONE-LINE MEMORY TRICKS 🧠
+📊 Histogram = distribution
+📦 Boxplot = outliers
+📏 Std deviation = spread
+🌸 Iris = beginner ML dataset
+
+🔥 FINAL EXAMINER-KILLER ANSWER
+Q) What insights do histogram and boxplot provide?
+Histograms help understand feature distributions, while boxplots help compare spread and identify outliers across features visually.
+
+
+Write a simple program in SCALA using Apache Spark framework 
+
+✅ SIMPLE SCALA PROGRAM USING APACHE SPARK
+import org.apache.spark.sql.SparkSession
+
+object SimpleSparkProgram {
+
+  def main(args: Array[String]): Unit = {
+
+    // Create Spark Session
+    val spark = SparkSession.builder()
+      .appName("Simple Spark Program")
+      .master("local[*]")
+      .getOrCreate()
+
+    // Sample Data
+    val data = Seq(
+      ("Alice", 85),
+      ("Bob", 90),
+      ("Charlie", 78),
+      ("David", 92)
+    )
+
+    // Convert to DataFrame
+    import spark.implicits._
+
+    val df = data.toDF("Name", "Marks")
+
+    // Display Data
+    println("Student Data:")
+    df.show()
+
+    // Calculate Average Marks
+    val avgMarks = df.agg(Map("Marks" -> "avg"))
+
+    println("Average Marks:")
+    avgMarks.show()
+
+    // Stop Spark Session
+    spark.stop()
+  }
+}
+🔥 AIM OF THIS PRACTICAL
+To create and run a simple Scala program using the Apache Spark framework for data processing.
+
+🔹 WHAT IS APACHE SPARK?
+Apache Spark is a fast big-data processing framework used for:
+
+large-scale data processing
+
+machine learning
+
+streaming
+
+analytics
+
+🔥 IMPORTANT THEORY
+Spark processes data:
+⚡ in-memory
+
+So it is much faster than:
+Apache Hadoop MapReduce.
+
+Viva
+Q) What is Apache Spark?
+Apache Spark is an open-source big data framework used for fast distributed data processing.
+
+Q) Why Spark faster than Hadoop MapReduce?
+Because Spark performs in-memory computation instead of disk-based processing.
+
+🔹 IMPORT STATEMENT
+import org.apache.spark.sql.SparkSession
+Imports SparkSession class.
+
+🔹 WHAT IS SPARKSESSION?
+Entry point of Spark application.
+
+Used to:
+
+create DataFrames
+
+read files
+
+run Spark SQL
+
+Viva
+Q) What is SparkSession?
+Main entry point for working with Spark.
+
+🔹 OBJECT CREATION
+object SimpleSparkProgram
+Defines Scala object.
+
+Viva
+Q) What is object in Scala?
+Singleton class that contains methods and variables.
+
+🔹 MAIN METHOD
+def main(args: Array[String]): Unit
+Execution starts from main method.
+
+Viva
+Q) Why main method used?
+Program execution starts from main().
+
+🔹 CREATING SPARK SESSION
+val spark = SparkSession.builder()
+Creates Spark session.
+
+🔹 appName()
+.appName("Simple Spark Program")
+Sets application name.
+
+🔹 master()
+.master("local[*]")
+Runs Spark locally using all CPU cores.
+
+IMPORTANT ⚠️
+Value	Meaning
+local	Single thread
+local[*]	All cores
+Viva
+Q) What does local[*] mean?
+Uses all available CPU cores locally.
+
+🔹 getOrCreate()
+.getOrCreate()
+Creates Spark session if not already existing.
+
+🔹 SAMPLE DATA
+val data = Seq(...)
+Creates sequence of records.
+
+Viva
+Q) What is Seq in Scala?
+Ordered collection of elements.
+
+🔹 IMPORT IMPLICITS
+import spark.implicits._
+Required for converting Scala collections into DataFrames.
+
+Viva
+Q) Why import implicits?
+To enable automatic conversions and DataFrame operations.
+
+🔹 CONVERT TO DATAFRAME
+data.toDF("Name", "Marks")
+Creates DataFrame.
+
+WHAT IS DATAFRAME?
+Table-like distributed data structure.
+
+Viva
+Q) What is DataFrame in Spark?
+Distributed collection of structured data organized into rows and columns.
+
+🔹 show()
+df.show()
+Displays DataFrame contents.
+
+Viva
+Q) Why show() used?
+To display dataset records.
+
+🔹 AGGREGATION
+df.agg(Map("Marks" -> "avg"))
+Calculates average marks.
+
+Viva
+Q) What is aggregation?
+Performing summary calculations like:
+
+avg
+
+sum
+
+count
+
+max
+
+🔹 STOP SESSION
+spark.stop()
+Stops Spark application.
+
+Viva
+Q) Why stop Spark session?
+To release system resources.
+
+🔥 EXPECTED OUTPUT
+Student Data:
+
++-------+-----+
+| Name  |Marks|
++-------+-----+
+| Alice | 85  |
+| Bob   | 90  |
+|Charlie| 78  |
+| David | 92  |
++-------+-----+
+
+Average Marks:
+
++----------+
+|avg(Marks)|
++----------+
+| 86.25    |
++----------+
+🔥 IMPORTANT DEFINITIONS
+Apache Spark
+Framework for large-scale distributed data processing.
+
+Scala
+Programming language used with Spark.
+
+SparkSession
+Entry point of Spark application.
+
+DataFrame
+Structured distributed dataset.
+
+Distributed Computing
+Processing data across multiple systems.
+
+In-Memory Processing
+Processing data in RAM for faster execution.
+
+🔥 MOST IMPORTANT EXAM QUESTIONS
+Q) Why Scala used with Spark?
+Because Spark is originally written in Scala.
+
+Q) Difference between Hadoop and Spark?
+Hadoop	Spark
+Disk-based	In-memory
+Slower	Faster
+MapReduce	DAG execution
+Q) What is big data?
+Extremely large and complex data difficult to process using traditional systems.
+
+Q) What are advantages of Spark?
+Fast processing
+
+In-memory computation
+
+Easy APIs
+
+Supports ML and streaming
+
+🔥 VERY IMPORTANT SPARK COMPONENTS
+Component	Purpose
+Spark Core	Basic processing
+Spark SQL	SQL queries
+MLlib	Machine learning
+Spark Streaming	Real-time processing
+GraphX	Graph processing
+🔥 FLOW OF THIS PROGRAM
+Create Spark Session
+      ↓
+Create Dataset
+      ↓
+Convert into DataFrame
+      ↓
+Display Data
+      ↓
+Perform Aggregation
+      ↓
+Show Result
+      ↓
+Stop Spark Session
+🔥 ONE-LINE MEMORY TRICKS 🧠
+⚡ Spark = fast big data engine
+🧠 In-memory = RAM processing
+📦 DataFrame = distributed table
+🛑 spark.stop() = close engine
+
+🔥 FINAL EXAMINER-KILLER ANSWER
+Q) Why Apache Spark preferred for big data analytics?
+Because Spark provides fast in-memory distributed processing, supports multiple analytics libraries, and efficiently handles large-scale structured and unstructured data.
+
+

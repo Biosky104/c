@@ -1,0 +1,35 @@
+# ==========================================
+# Data Visualization II - Titanic Dataset
+# ==========================================
+
+# Import Libraries
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic Dataset
+df = sns.load_dataset('titanic')
+
+# Display First 5 Rows
+print("First 5 Rows:\n")
+print(df.head())
+
+# Dataset Information
+print("\nDataset Information:\n")
+print(df.info())
+
+# ==========================================
+# Box Plot
+# ==========================================
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=df
+)
+
+# Title
+plt.title("Age Distribution by Gender and Survival")
+
+# Show Plot
+plt.show()
